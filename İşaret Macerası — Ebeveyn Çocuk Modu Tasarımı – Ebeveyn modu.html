@@ -1,0 +1,2550 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>İşaret Macerası - Türk İşaret Dili (TİD) Tek Dosya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Bricolage+Grotesque:wght@500;600;700&family=Figtree:wght@400;500;600&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-kids:#C9ECFF; --bg-adult:#EEF1F4;
+  --ink:#1E1B4B; --ink-a:#16222E;
+  --primary:#3B4CF0; --primary-dark:#2734BA; --primary-light:#e0e7ff;
+  --yellow:#FFC83D; --yellow-2:#FFD84D; --accent-yellow:#f59e0b;
+  --green:#10b981; --green-a:#0F5E63;
+  --red:#ef4444; --purple:#8b5cf6;
+  --card:#fff; --card-a:#fff;
+  --shadow:4px 4px 0 var(--ink); --shadow-sm:2px 2px 0 var(--ink); --shadow-lg:6px 6px 0 var(--ink);
+  --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{
+  background:var(--bg-kids); color:var(--ink);
+  font-family:'Lexend',-apple-system,BlinkMacSystemFont,sans-serif;
+  display:flex; flex-direction:column; overflow-x:hidden;
+  transition:background-color .25s ease, color .25s ease;
+}
+h1,h2,h3,h4,.font-display{font-family:'Baloo 2',cursive,sans-serif}
+
+/* ============ HEADER ============ */
+header{
+  background:rgba(255,255,255,.95); backdrop-filter:blur(8px);
+  border-bottom:2px solid var(--ink); padding:10px 16px;
+  position:sticky; top:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px; flex-wrap:wrap;
+}
+.brand-zone{display:flex;align-items:center;gap:10px;cursor:pointer}
+.brand-icon{
+  width:44px;height:44px;background:var(--primary);
+  border:2px solid var(--ink);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;box-shadow:var(--shadow-sm);
+}
+.brand-title{font-size:1.25rem;font-weight:800;color:var(--ink);line-height:1.1}
+.brand-sub{font-size:.72rem;font-weight:600;color:#6366f1}
+.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.stat-chip{
+  display:inline-flex;align-items:center;gap:5px;
+  background:#fff;border:2px solid var(--ink);border-radius:12px;
+  padding:4px 10px;font-size:.85rem;font-weight:700;box-shadow:var(--shadow-sm);
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:8px 14px;border-radius:14px;font-family:inherit;
+  font-size:.85rem;font-weight:700;cursor:pointer;
+  border:2px solid var(--ink);box-shadow:var(--shadow-sm);
+  transition:transform .1s,box-shadow .1s,background-color .15s;
+  background:#fff;color:var(--ink);text-decoration:none;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn:active{transform:translateY(1px);box-shadow:1px 1px 0 var(--ink)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-yellow{background:var(--yellow);color:#000}
+.btn-green{background:var(--green);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-sm{padding:4px 8px;font-size:.75rem;border-radius:8px}
+.btn-lg{padding:12px 24px;font-size:1.1rem;border-radius:18px;border-width:3px;box-shadow:var(--shadow)}
+
+main{
+  flex:1;max-width:1200px;width:100%;margin:0 auto;
+  padding:20px 16px 40px;display:flex;flex-direction:column;
+}
+
+/* ============ KIDS THEME ============ */
+body.kids-active{background:var(--bg-kids)}
+body.kids-active h1,body.kids-active h2,body.kids-active h3,body.kids-active .font-display{
+  font-family:'Baloo 2',cursive,sans-serif;color:var(--ink);
+}
+body.kids-active .sticker-card{
+  background:#fff;border:3px solid var(--ink);border-radius:28px;
+  box-shadow:5px 5px 0 var(--ink);padding:20px;
+}
+body.kids-active .sticker-card-lg{box-shadow:var(--shadow-lg)}
+body.kids-active .btn{border:3px solid var(--ink);border-radius:18px;box-shadow:3px 3px 0 var(--ink);font-weight:800}
+body.kids-active .btn:active{box-shadow:1px 1px 0 var(--ink)}
+body.kids-active .stat-chip{border:3px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);font-weight:800;font-size:.9rem}
+
+/* Kids hero */
+.kid-hero{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:24px;background:var(--yellow-2);border:3px solid var(--ink);border-radius:36px;
+  padding:32px 40px;box-shadow:6px 6px 0 var(--ink);margin-bottom:24px;
+}
+.kid-hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1;font-weight:800}
+.kid-hero p{font-size:clamp(1rem,2.2vw,1.35rem);font-weight:700;max-width:520px;color:#3F3A7A}
+.kid-hero .hero-badge{
+  width:150px;height:150px;border-radius:50%;background:#fff;
+  border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);
+  display:grid;place-items:center;font-size:4.5rem;transform:rotate(-8deg);
+}
+.kid-level-card{
+  border:3px solid var(--ink);border-radius:28px;padding:20px;
+  box-shadow:5px 5px 0 var(--ink);display:flex;flex-direction:column;gap:8px;
+  align-items:flex-start;background:#fff;cursor:pointer;
+  transition:transform .15s;
+}
+.kid-level-card:hover:not(.locked){transform:translateY(-3px)}
+.kid-level-card.locked{background:#E8EEF5;border-style:dashed;box-shadow:none;cursor:not-allowed}
+.kid-level-card .kn{
+  width:56px;height:56px;border-radius:50%;border:3px solid var(--ink);
+  display:grid;place-items:center;color:#fff;font-size:30px;font-weight:800;
+}
+.kid-level-card .kr{display:flex;justify-content:space-between;align-items:center;width:100%}
+.map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:10px}
+
+/* Mode switch */
+.mode-switch{
+  position:relative;display:flex;width:230px;height:48px;padding:0;
+  border:3px solid var(--ink);border-radius:999px;background:#fff;
+  box-shadow:3px 3px 0 var(--ink);font-size:14px;font-weight:800;cursor:pointer;
+  font-family:'Lexend',sans-serif;overflow:hidden;flex-shrink:0;
+  transition:border-color .2s, box-shadow .2s;
+}
+.mode-switch .thumb{
+  position:absolute;inset:0 auto 0 0;width:50%;border-radius:999px;
+  background:var(--yellow);box-shadow:inset 0 0 0 3px var(--ink);transition:transform .2s, background .2s;
+}
+.mode-switch.adult{border-color:#B9C4CE;box-shadow:none}
+.mode-switch.adult .thumb{transform:translateX(100%);background:#0F5E63;box-shadow:inset 0 0 0 3px var(--ink)}
+.mode-switch span{position:relative;flex:1;display:flex;align-items:center;justify-content:center;gap:4px;color:var(--ink)}
+.mode-switch.adult span:nth-child(2){color:#3C4D5E}
+.mode-switch:not(.adult) span:nth-child(3){color:#3C4D5E}
+.mode-switch.adult span:nth-child(3){color:#fff}
+
+/* ============ ADULT THEME ============ */
+body.adult-active{background:var(--bg-adult);color:var(--ink-a)}
+body.adult-active h1,body.adult-active h2,body.adult-active h3,body.adult-active .font-display{
+  font-family:'Bricolage Grotesque','Figtree',sans-serif;color:var(--ink-a);font-weight:600;
+}
+body.adult-active header{background:#fff;border-bottom:1px solid #D5DCE3}
+body.adult-active .brand-icon{background:#0F5E63;border:none;border-radius:10px;box-shadow:none;font-size:22px}
+body.adult-active .brand-title{font-family:'Bricolage Grotesque',sans-serif;font-size:1.2rem;font-weight:600}
+body.adult-active .brand-sub{color:#4A5B6D;font-weight:400}
+body.adult-active .sticker-card{
+  background:#fff;border:1px solid #D5DCE3;border-radius:12px;
+  box-shadow:none;padding:20px 24px;
+}
+body.adult-active .sticker-card-lg{box-shadow:none}
+body.adult-active .btn{
+  border:1px solid #B9C4CE;border-radius:8px;box-shadow:none;
+  font-weight:500;font-size:.88rem;color:var(--ink-a);background:#fff;
+}
+body.adult-active .btn:hover{background:#F3F5F7;transform:none;box-shadow:none}
+body.adult-active .btn-primary{background:#0F5E63;color:#fff;border-color:#0F5E63}
+body.adult-active .btn-primary:hover{background:#0B4A4E}
+body.adult-active .btn-yellow{background:#fff;color:var(--ink-a)}
+body.adult-active .btn-green{background:#0F5E63;color:#fff;border-color:#0F5E63}
+body.adult-active .btn-red{background:#fff;color:#B42318;border-color:#F0C4C0}
+body.adult-active .btn-sm{padding:6px 12px;border-radius:7px;font-size:.82rem}
+body.adult-active .btn-lg{padding:10px 20px;border-radius:10px;border-width:1px}
+body.adult-active .stat-chip{
+  border:1px solid #D5DCE3;border-radius:8px;box-shadow:none;
+  font-weight:500;font-size:.82rem;color:#4A5B6D;background:#fff;
+}
+
+/* Adult nav */
+.adult-nav{
+  display:flex;gap:28px;border-bottom:1px solid #D5DCE3;
+  padding-bottom:0;margin-bottom:24px;overflow-x:auto;
+}
+.adult-tab{
+  background:transparent;border:none;box-shadow:none;border-radius:0;
+  padding:14px 0;min-height:46px;color:#4A5B6D;
+  font-weight:400;font-size:15px;border-bottom:2px solid transparent;
+  white-space:nowrap;cursor:pointer;font-family:'Figtree',sans-serif;
+}
+.adult-tab:hover{color:#0F5E63}
+.adult-tab.active{color:#0F5E63;border-bottom-color:#0F5E63;font-weight:600}
+
+/* Adult layout */
+.adult-layout{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.adult-layout main{flex:1 1 620px;min-width:0}
+.adult-layout aside{flex:0 1 340px;min-width:280px;display:flex;flex-direction:column;gap:24px}
+
+.adult-level-row{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;
+  padding:14px 0;border-top:1px solid #E1E7EC;
+}
+.adult-level-row:first-of-type{border-top:none}
+.adult-level-row .an{
+  width:36px;height:36px;border-radius:8px;background:#E3EFEF;color:#0F5E63;
+  display:grid;place-items:center;font-weight:600;
+}
+.adult-level-row .ab{height:6px;border-radius:3px;background:#E1E7EC;width:100%;overflow:hidden}
+.adult-level-row .ab i{display:block;height:100%;border-radius:3px;background:#0F5E63}
+.adult-level-row .al{
+  min-height:44px;padding:0 16px;border:1px solid #B9C4CE;border-radius:8px;
+  background:#fff;font-weight:500;font-size:.88rem;cursor:pointer;
+}
+.adult-level-row .al:hover:not(:disabled){background:#F3F5F7}
+.adult-level-row .al:disabled{background:#F3F5F7;color:#64748B;cursor:not-allowed}
+
+.adult-child-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #E1E7EC}
+.adult-child-row:first-of-type{border-top:none}
+.adult-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:15px}
+
+/* ============ AUTH ============ */
+.auth-container{max-width:440px;margin:40px auto;width:100%}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:.82rem;font-weight:700;margin-bottom:4px;color:#334155}
+.form-control{
+  width:100%;padding:10px 14px;border:2px solid var(--ink);border-radius:12px;
+  font-family:inherit;font-size:.95rem;font-weight:600;background:#f8fafc;outline:none;
+}
+.form-control:focus{border-color:var(--primary);background:#fff}
+.form-control:disabled{background:#e2e8f0;cursor:not-allowed;opacity:.7}
+body.adult-active .form-control{border:1px solid #B9C4CE;border-radius:8px;background:#fff;font-weight:400}
+body.adult-active .form-control:focus{border-color:#0F5E63}
+.error-box{
+  background:#fee2e2;border:2px solid var(--red);border-radius:10px;
+  padding:8px 12px;font-size:.8rem;color:#991b1b;margin-bottom:12px;font-weight:600;
+}
+.success-box{
+  background:#dcfce7;border:2px solid #15803d;color:#166534;
+  padding:8px 12px;border-radius:10px;margin-bottom:12px;font-weight:700;font-size:.85rem;
+}
+
+/* ============ CARDS / QUIZ / MEMORY ============ */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.flip-card{background:transparent;height:270px;perspective:1000px;cursor:pointer}
+.flip-card-inner{position:relative;width:100%;height:100%;text-align:center;transition:transform .6s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d}
+.flip-card.flipped .flip-card-inner{transform:rotateY(180deg)}
+.flip-card-front,.flip-card-back{
+  position:absolute;width:100%;height:100%;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+  border:3px solid var(--ink);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;background:#fff;
+}
+.flip-card-back{transform:rotateY(180deg);background:#f8fafc;justify-content:space-between;text-align:left}
+
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+@media(max-width:600px){.quiz-options{grid-template-columns:1fr}}
+.quiz-option-btn{
+  background:#fff;border:3px solid var(--ink);border-radius:16px;padding:16px;
+  font-size:1.1rem;font-weight:700;color:var(--ink);cursor:pointer;
+  box-shadow:var(--shadow);transition:all .15s;text-align:center;font-family:inherit;
+}
+.quiz-option-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:var(--shadow-lg);background:#eff6ff}
+.quiz-option-btn.correct{background:#dcfce7!important;border-color:#15803d!important;color:#166534!important}
+.quiz-option-btn.wrong{background:#fee2e2!important;border-color:#b91c1c!important;color:#991b1b!important}
+
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:640px;margin:0 auto}
+@media(max-width:500px){.memory-grid{grid-template-columns:repeat(3,1fr)}}
+.memory-card{
+  aspect-ratio:1;border:3px solid var(--ink);border-radius:16px;background:#fff;
+  box-shadow:var(--shadow);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;font-weight:800;transition:transform .2s,background-color .2s;
+  user-select:none;padding:8px;text-align:center;
+}
+.memory-card.hidden-card{background:repeating-linear-gradient(45deg,#e0e7ff,#e0e7ff 10px,#c7d2fe 10px,#c7d2fe 20px)}
+.memory-card.matched{background:#dcfce7;border-color:#15803d;pointer-events:none}
+
+/* Dictionary Card */
+.dict-card{transition:transform .15s, box-shadow .15s}
+.dict-card:hover{transform:translateY(-3px)}
+
+/* Modal */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(4px);z-index:100;
+  display:flex;align-items:center;justify-content:center;padding:16px;
+}
+.modal-box{
+  background:#fff;border:4px solid var(--ink);border-radius:24px;box-shadow:var(--shadow-lg);
+  max-width:540px;width:100%;padding:24px;position:relative;max-height:90vh;overflow-y:auto;
+}
+body.adult-active .modal-box{border:1px solid #D5DCE3;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+
+/* Chart */
+.chart-container{display:flex;align-items:flex-end;gap:12px;height:160px;padding:20px 10px 10px;background:#f8fafc;border:2px solid var(--ink);border-radius:16px}
+body.adult-active .chart-container{border:1px solid #D5DCE3;border-radius:12px}
+.chart-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.chart-bar{width:100%;max-width:32px;background:var(--primary);border:2px solid var(--ink);border-radius:6px 6px 0 0;transition:height .3s;min-height:4px}
+body.adult-active .chart-bar{background:#0F5E63;border-color:#0F5E63}
+.chart-label{font-size:.72rem;font-weight:700;color:#64748b}
+
+#confettiCanvas{position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:999}
+
+.mu{font-size:14px;color:#4A5B6D}
+body.kids-active .mu{color:#475569}
+@media(max-width:640px){
+  .kid-hero{padding:22px 20px}
+  .kid-hero .hero-badge{width:100px;height:100px;font-size:3rem}
+  .adult-layout main,.adult-layout aside{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<header id="mainHeader" style="display:none;">
+  <div class="brand-zone" onclick="navTo('home')">
+    <div class="brand-icon" id="brandIcon">👋</div>
+    <div>
+      <div class="brand-title">İşaret Macerası</div>
+      <div class="brand-sub" id="brandSub">Türk İşaret Dili (TİD)</div>
+    </div>
+  </div>
+  <div class="header-actions" id="headerActions"></div>
+</header>
+
+<main id="appContainer"></main>
+<div id="modalContainer" style="display:none;"></div>
+
+<script>
+/* =========================================================================
+   KAYNAK BAĞLANTILARI & VERİ MODELİ
+   ========================================================================= */
+const EGO_VIDEOS_URL = 'https://isaretdili.ego.gov.tr/temel-iletisim-videolari/';
+const EGO_ALPHABET_URL = 'https://isaretdili.ego.gov.tr/alfabe-videolari/';
+const TID_DICT = EGO_VIDEOS_URL;
+
+const LEVELS = [
+  { id:1, name:'Merhaba Dünyası', icon:'👋', difficulty:'Başlangıç', themeColor:'#3b4cf0',
+    words:[
+      {id:'l1_merhaba',word:'Merhaba',emoji:'👋',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Açık el şakak hizasında hafifçe sallanır, güler yüzle selamlama yapılır.',handShape:'B Eli (Düz açık avuç)',movement:'Şakaktan öne ve yana hafif yay hareketi'},
+      {id:'l1_tesekkurler',word:'Teşekkürler',emoji:'🙏',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Sağ el parmak uçları çeneye dokundurulur ve hafifçe karşıya doğru uzatılır.',handShape:'Düz el parmakları kapalı',movement:'Çeneden ileriye doğru'},
+      {id:'l1_lutfen',word:'Lütfen',emoji:'🤲',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'İki el göğüs hizasında, avuçlar yukarı bakacak biçimde öne doğru rica ile uzatılır.',handShape:'Açık avuçlar yukarı',movement:'Göğüsten öne yumuşak uzanış'},
+      {id:'l1_evet',word:'Evet',emoji:'👍',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Başparmak yukarı kaldırılır ya da baş hafifçe öne sallanarak onaylanır.',handShape:'Başparmak dik (A Eli)',movement:'Bilekten hafif aşağı onay vuruşu'},
+      {id:'l1_hayir',word:'Hayır',emoji:'👎',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'İşaret parmağı ile orta parmak makas gibi açılıp kapatılır veya iki yana sallanır.',handShape:'V veya U Eli',movement:'İki yana hafif red hareketi'},
+      {id:'l1_gunaydin',word:'Günaydın',emoji:'☀️',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Güneşin doğuşunu anlatan açılma hareketi ile selam işareti birleştirilir.',handShape:'Kapalı elden açık 5 eline',movement:'Aşağıdan yukarı yükselerek açılma'}
+    ]},
+  { id:2, name:'Sayılar Ormanı', icon:'🔢', difficulty:'Başlangıç', themeColor:'#10b981',
+    words:[
+      {id:'l2_bir',word:'Bir (1)',emoji:'☝️',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'İşaret parmağı dik tutulur, avuç içeriye veya karşıya bakar.',handShape:'1 Eli',movement:'Sabit veya hafif vurgu'},
+      {id:'l2_iki',word:'İki (2)',emoji:'✌️',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'İşaret ve orta parmak V şeklinde açılır.',handShape:'V Eli',movement:'Sabit'},
+      {id:'l2_uc',word:'Üç (3)',emoji:'🤟',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:"TİD'de başparmak, işaret ve orta parmak açık tutularak 3 gösterilir.",handShape:'3 Eli',movement:'Sabit'},
+      {id:'l2_dort',word:'Dört (4)',emoji:'🖖',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Dört parmak dik, başparmak avuç içine kıvrık tutulur.',handShape:'4 Eli',movement:'Sabit'},
+      {id:'l2_bes',word:'Beş (5)',emoji:'🖐️',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Beş parmak birbirinden ayrı ve açık biçimde öne tutulur.',handShape:'5 Eli',movement:'Hafif titretilebilir'},
+      {id:'l2_on',word:'On (10)',emoji:'🔟',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Başparmak açık el yumruk yapılır ve bilekten hafifçe sallanır veya iki 5 birleşir.',handShape:'A Eli / Yumruk',movement:'Bilekten dairesel veya iki el buluşması'}
+    ]},
+  { id:3, name:'Aile Evi', icon:'🏡', difficulty:'Kolay', themeColor:'#f59e0b',
+    words:[
+      {id:'l3_anne',word:'Anne',emoji:'👩',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'İşaret parmağı çene veya yanak kenarına hafifçe dokundurulur.',handShape:'İşaret parmağı ucu',movement:'Yanakta iki hafif dokunuş'},
+      {id:'l3_baba',word:'Baba',emoji:'👨',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Bıyık veya çene altı hizasında işaret ve başparmakla tutuş hareketi yapılır.',handShape:'C veya L eli',movement:'Dudak üstü veya çene altından'},
+      {id:'l3_bebek',word:'Bebek',emoji:'👶',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Kollar kucakta bebek sallar gibi iki yana nazikçe sallanır.',handShape:'Kollar kavuşmuş beşik pozu',movement:'Yumuşak salınım'},
+      {id:'l3_kardes',word:'Kardeş',emoji:'🧑‍🤝‍🧑',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'İki elin işaret parmakları birbirine paralel dokundurularak bağ gösterilir.',handShape:'İki 1 Eli',movement:'Yan yana temas'},
+      {id:'l3_buyukanne',word:'Büyükanne',emoji:'👵',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Anne işareti yapıldıktan sonra başörtüsü veya yaşlılık kıvrımı belirtilir.',handShape:'Açık el kavisli',movement:'Yanak + geriye doğru akış'},
+      {id:'l3_aile',word:'Aile',emoji:'👨‍👩‍👧‍👦',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'İki elin parmakları açıkken göğüs önünde dairesel hareketle bir araya gelir.',handShape:'5 elleri çembere döner',movement:'Dıştan içe birleşen çember'}
+    ]},
+  { id:4, name:'Renk Bahçesi', icon:'🎨', difficulty:'Kolay', themeColor:'#ec4899',
+    words:[
+      {id:'l4_kirmizi',word:'Kırmızı',emoji:'🔴',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'İşaret parmağı dudağa hafifçe dokunur (al/dudak rengi).',handShape:'1 Eli',movement:'Dudakta hafif dokunuş'},
+      {id:'l4_mavi',word:'Mavi',emoji:'🔵',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Açık el göğüs önünde hafif dalgalanır (deniz/gökyüzü çağrışımı).',handShape:'B Eli dalgalı',movement:'Yatay küçük dalga'},
+      {id:'l4_sari',word:'Sarı',emoji:'🟡',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Yanak hizasında sarı saç veya güneş ışığını anlatan parmak süzülmesi.',handShape:'Açık parmaklar',movement:'Aşağı süzülüş'},
+      {id:'l4_yesil',word:'Yeşil',emoji:'🟢',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Çimlerin yeşermesi gibi el aşağıdan yukarıya kıvrılarak açılır.',handShape:'Kapalıdan açılan el',movement:'Yukarı doğru filizlenme'},
+      {id:'l4_siyah',word:'Siyah',emoji:'⚫',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'İşaret parmağı kaş boyunca çekilerek kara kaş iması yapılır.',handShape:'1 Eli',movement:'Kaş üstü yatay çizgi'},
+      {id:'l4_beyaz',word:'Beyaz',emoji:'⚪',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Parmaklar göğüsten dışarı doğru temiz/aydınlık hissiyle açılır.',handShape:'O elinden 5 eline',movement:'Göğüsten dışarı açılma'}
+    ]},
+  { id:5, name:'Hayvanlar Alemi', icon:'🐾', difficulty:'Orta', themeColor:'#8b5cf6',
+    words:[
+      {id:'l5_kedi',word:'Kedi',emoji:'🐱',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'İki elin parmak uçlarıyla yanak kenarlarından bıyık çekme hareketi yapılır.',handShape:'F veya kıvrık parmaklar',movement:'Yanaklardan dışa iki kez çekiş'},
+      {id:'l5_kopek',word:'Köpek',emoji:'🐶',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Dil veya pati işareti, iki el göğüste pati gibi tutulur.',handShape:'Kıvrık pati elleri',movement:'Öne hafif vuruş'},
+      {id:'l5_kus',word:'Kuş',emoji:'🐦',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'İşaret ve başparmak ağız önünde gaga gibi açılıp kapatılır.',handShape:'Gaga Eli (L kıvrık)',movement:'Ağız önünde çıt çıt açılış'},
+      {id:'l5_balik',word:'Balık',emoji:'🐟',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Düz el balığın suda yüzüşü gibi bilekten dalgalı biçimde öne ilerler.',handShape:'B Eli dik',movement:'İleriye doğru yılanvari süzülüş'},
+      {id:'l5_at',word:'At',emoji:'🐴',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'İki el dizgin tutar gibi tutulup hafifçe şahlanış ritmi verilir.',handShape:'Yumruklar paralel',movement:'Yukarı aşağı dizgin çekiş'},
+      {id:'l5_kelebek',word:'Kelebek',emoji:'🦋',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Başparmaklar birbirine kenetlenir, açık eller kanat gibi çırpılır.',handShape:'Kenetli başparmaklar',movement:'Zarif kanat çırpışı'}
+    ]},
+  { id:6, name:'Duygu Dağı', icon:'💖', difficulty:'Orta', themeColor:'#ef4444',
+    words:[
+      {id:'l6_mutlu',word:'Mutlu',emoji:'😊',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Geniş bir tebessümle iki el göğüste neşeyle yukarı doğru dalgalanır.',handShape:'Açık eller yukarı',movement:'Göğüste yükselen neşeli vuruş'},
+      {id:'l6_uzgun',word:'Üzgün',emoji:'😢',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Göz altından yanaklara doğru gözyaşı akışı simgelenir, yüz hüznü yansıtır.',handShape:'1 parmakları aşağı kıvrık',movement:'Gözden yanaklara süzülüş'},
+      {id:'l6_kizgin',word:'Kızgın',emoji:'😡',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Pençe eller göğüste gerginleşir, kaşlar çatılır ve sert soluk verilir.',handShape:'Pençe eller',movement:'Göğüsten öne sert itiş'},
+      {id:'l6_korkmus',word:'Korkmuş',emoji:'😨',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Eller ani biçimde göğse çekilip kalp çarpıntısı gibi titretilir.',handShape:'Açık gergin eller',movement:'Göğüste hızlı küçük titreşim'},
+      {id:'l6_saskin',word:'Şaşkın',emoji:'😲',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Ağız açık O şeklinde, eller şakaklara veya yanaklara açılır.',handShape:'Açık 5 elleri',movement:'Yüze doğru ani açılış'},
+      {id:'l6_seviyorum',word:'Seviyorum',emoji:'❤️',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Kollar göğüste çapraz sarılır veya işaret-küçük parmak açık ILY işareti yapılır.',handShape:'ILY Eli veya Kalp sarılışı',movement:'Göğse nazik sarılma'}
+    ]}
+];
+
+/* Sözlük & Öğrenme Kütüphanesi Ek Terimleri */
+const EXTRA_DICTIONARY_WORDS = [
+  {id:'ex_nasilsin',category:'Selamlaşma & Nezaket',icon:'🤝',word:'Nasılsın?',emoji:'🤔',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'İki el göğüs önünde avuçlar yukarı bakacak şekilde hafifçe öne sallanır, kaşlar hafif kalkık soru mimiği yapılır.',handShape:'Açık 5 elleri',movement:'Göğüs önünde hafif dairesel/öne'},
+  {id:'ex_iyiyim',category:'Selamlaşma & Nezaket',icon:'🤝',word:'İyiyim',emoji:'👌',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Başparmak yukarı kaldırılır veya açık el göğüsten öne doğru ferah bir ifadeyle uzatılır.',handShape:'A Eli (Başparmak dik)',movement:'Göğüsten öne onay hareketi'},
+  {id:'ex_hosgeldin',category:'Selamlaşma & Nezaket',icon:'🤝',word:'Hoş Geldin',emoji:'🤗',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Açık eller iki yandan içeriye doğru davet eder gibi göğüs hizasına çekilir.',handShape:'B Elleri',movement:'Dıştan içe davet hareketi'},
+  {id:'ex_gorusuruz',category:'Selamlaşma & Nezaket',icon:'🤝',word:'Görüşürüz',emoji:'👀',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'İşaret ve orta parmak göz hizasından karşıya doğru yöneltilir ve el sallanır.',handShape:'V Eli',movement:'Gözden karşıya doğru'},
+  {id:'ex_ozurdilerim',category:'Selamlaşma & Nezaket',icon:'🤝',word:'Özür Dilerim',emoji:'🙇',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Açık el göğüs üzerinde dairesel hareketle gezdirilir, mahcup bir mimik kullanılır.',handShape:'B Eli göğüste',movement:'Göğüste dairesel ovuş'},
+  {id:'ex_iyiaksamlar',category:'Selamlaşma & Nezaket',icon:'🤝',word:'İyi Akşamlar',emoji:'🌙',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'İyi işareti ile birlikte güneşin batışını veya havanın kararmasını anlatan kapanış hareketi yapılır.',handShape:'A Eli + 5 Eli',movement:'Yukarıdan aşağıya kapanış'},
+
+  {id:'ex_dede',category:'Geniş Aile Terimleri',icon:'👨‍👩‍👧',word:'Dede / Büyükbaba',emoji:'👴',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Baba işareti yapıldıktan sonra sakal veya yaşlılık hareketi çeneden aşağı doğru gösterilir.',handShape:'C veya kıvrık el',movement:'Çeneden aşağı sakal çizgisi'},
+  {id:'ex_abla',category:'Geniş Aile Terimleri',icon:'👨‍👩‍👧',word:'Abla',emoji:'👧',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Kız/kadın belirtisi yanakta gösterildikten sonra el yukarı doğru kaldırılarak büyüklük vurgulanır.',handShape:'1 Eli + B Eli',movement:'Yanak dokunuşu ve yukarı kalkış'},
+  {id:'ex_abi',category:'Geniş Aile Terimleri',icon:'👨‍👩‍👧',word:'Abi (Ağabey)',emoji:'👦',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Erkek/baba belirtisinden sonra avuç içi aşağı bakacak şekilde el yukarı kaldırılarak yaşça büyüklük gösterilir.',handShape:'B Eli',movement:'Yukarı doğru seviye gösterimi'},
+  {id:'ex_teyze_hala',category:'Geniş Aile Terimleri',icon:'👨‍👩‍👧',word:'Teyze / Hala',emoji:'👩‍🦱',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Anne/kadın işaretine ek olarak akrabalık bağını gösteren parmak hareketi yapılır.',handShape:'1 veya F Eli',movement:'Yanak kenarında hafif vurgu'},
+  {id:'ex_amca_dayi',category:'Geniş Aile Terimleri',icon:'👨‍👩‍👧',word:'Amca / Dayı',emoji:'🧔',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Baba/erkek işaretine ek olarak başparmak ve işaret parmağıyla bıyık/yanak vurgusu yapılır.',handShape:'L veya C Eli',movement:'Dudak üstü/yanak yönü'},
+
+  {id:'ex_su',category:'Günlük Yaşam & İhtiyaçlar',icon:'🏠',word:'Su',emoji:'💧',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'İşaret parmağı veya 3 eli çene/dudak kenarına dokundurulur.',handShape:'1 veya 3 Eli',movement:'Dudak kenarına hafif dokunuş'},
+  {id:'ex_yemek',category:'Günlük Yaşam & İhtiyaçlar',icon:'🏠',word:'Yemek',emoji:'🍲',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Parmak uçları birleştirilip (O eli) ağza doğru götürülür.',handShape:'Kapalı O Eli',movement:'Ağza doğru tekrarlı hareket'},
+  {id:'ex_yardim',category:'Günlük Yaşam & İhtiyaçlar',icon:'🏠',word:'Yardım',emoji:'🤝',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'Bir el yumruk (başparmak dik) diğer açık avucun üzerine konur ve birlikte yukarı kaldırılır.',handShape:'A Eli + B Eli',movement:'Alttan destekleyerek yukarı kalkış'},
+  {id:'ex_okul',category:'Günlük Yaşam & İhtiyaçlar',icon:'🏠',word:'Okul',emoji:'🏫',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'İki el açık avuç birbirine iki kez hafifçe vurulur (alkış/kitap açılışı gibi).',handShape:'B Elleri',movement:'Avuçların iki kez buluşması'},
+  {id:'ex_ev',category:'Günlük Yaşam & İhtiyaçlar',icon:'🏠',word:'Ev',emoji:'🏡',videoUrl:'',egoUrl:EGO_VIDEOS_URL,desc:'İki elin parmak uçları yukarıda birbirine değdirilerek çatı üçgeni oluşturulur.',handShape:'B Elleri',movement:'Çatı pozu sabit'}
+];
+
+const TID_ALPHABET = [
+  {letter:'A',desc:'Yumruk kapalı, başparmak yana dik yapışık.'},
+  {letter:'B',desc:'Dört parmak dik, başparmak avuç içine kıvrık.'},
+  {letter:'C',desc:'Elin tüm parmakları C harfi kavisi oluşturur.'},
+  {letter:'Ç',desc:'C harfi pozu verilip işaret parmağıyla alt çeltik vurulur.'},
+  {letter:'D',desc:'İşaret parmağı dik, diğer parmaklar başparmakla daire yapar.'},
+  {letter:'E',desc:'Parmak uçları başparmağa değecek şekilde kıvrılır.'},
+  {letter:'F',desc:'İşaret ve başparmak ucu birleşir, 3 parmak açıktır.'},
+  {letter:'G',desc:'İşaret ve başparmak yatay açık namlu pozu verir.'},
+  {letter:'Ğ',desc:'G işareti yapılırken el hafifçe sağa veya yukarı kaydırılır.'},
+  {letter:'H',desc:'İki elin işaret parmakları yatay köprü oluşturur.'},
+  {letter:'I',desc:'Serçe parmak dik tutulur, diğer parmaklar kapalıdır.'},
+  {letter:'İ',desc:'I işareti yapılırken serçe parmağın üstüne nokta vurulur.'},
+  {letter:'J',desc:'Serçe parmak havada J harfi çizecek şekilde kavislenir.'},
+  {letter:'K',desc:'İşaret ve orta parmak açık, başparmak aralarına girer.'},
+  {letter:'L',desc:'Başparmak ve işaret parmağı 90 derece L oluşturur.'},
+  {letter:'M',desc:'Üç parmak aşağı sarkar, başparmak arkada durur.'},
+  {letter:'N',desc:'İki parmak aşağı sarkar.'},
+  {letter:'O',desc:'Tüm parmaklar başparmakla buluşup O çemberi yapar.'},
+  {letter:'Ö',desc:'O harfi üzerinde iki parmakla iki nokta dokundurulur.'},
+  {letter:'P',desc:'K harfinin aşağıya doğru çevrilmiş hali.'},
+  {letter:'R',desc:'İşaret ve orta parmak birbirine dolanır (şans dileme).'},
+  {letter:'S',desc:'Yumruk sıkılır, başparmak parmakların önünden sarar.'},
+  {letter:'Ş',desc:'S yumruğunun altına işaret parmağıyla çeltik vurulur.'},
+  {letter:'T',desc:'Başparmak işaret ve orta parmağın arasına girer.'},
+  {letter:'U',desc:'İşaret ve orta parmak bitişik yukarı bakar (U şekli).'},
+  {letter:'Ü',desc:'U harfinin üzerine iki nokta dokundurulur.'},
+  {letter:'V',desc:'İşaret ve orta parmak açık V harfi yapar.'},
+  {letter:'Y',desc:'Başparmak ve serçe parmak açık (telefon tutuşu).'},
+  {letter:'Z',desc:'İşaret parmağı havada Z harfi çizer.'}
+];
+
+const BADGES = [
+  {id:'first_step',name:'🌱 İlk Adım',desc:'En az bir seviyede yıldız kazan'},
+  {id:'star_hunter',name:'⭐ Yıldız Avcısı',desc:'Toplam 10 yıldız topla'},
+  {id:'streak_2',name:'🔥 Seri',desc:'2 gün üst üste pratik yap'},
+  {id:'mem_master',name:'🧠 Hafıza Ustası',desc:'Bir eşleştirme oyununu bitir'},
+  {id:'perfect_quiz',name:'💯 Kusursuz',desc:'Hatasız bir quiz tamamla'},
+  {id:'xp_100',name:'⚡ Enerji Dolu',desc:'Toplam 100 XP kazan'},
+  {id:'streak_5',name:'🔥 Ateş Topu',desc:'5 gün üst üste pratik yap'},
+  {id:'master',name:'👑 Usta',desc:'Tüm 6 seviyeyi yıldızla tamamla'}
+];
+
+const ADULT_AVATARS = ['👨‍🏫','👩‍🏫','🧑‍🏫','👨‍💼','👩‍💼','🧑‍💻','👨‍🎓','👩‍🎓','🦸','🦸‍♀️'];
+
+/* =========================================================================
+   SES
+   ========================================================================= */
+class SoundEngine{
+  constructor(){this.ctx=null;this.soundOn=true;this.speechOn=true}
+  init(){if(!this.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)this.ctx=new AC()}if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume()}
+  playTap(){if(!this.soundOn)return;this.init();if(!this.ctx)return;const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.connect(g);g.connect(this.ctx.destination);o.frequency.setValueAtTime(480,this.ctx.currentTime);o.frequency.exponentialRampToValueAtTime(800,this.ctx.currentTime+.05);g.gain.setValueAtTime(.12,this.ctx.currentTime);g.gain.exponentialRampToValueAtTime(.01,this.ctx.currentTime+.05);o.start();o.stop(this.ctx.currentTime+.05)}
+  playSuccess(){if(!this.soundOn)return;this.init();if(!this.ctx)return;const n=this.ctx.currentTime;[523.25,659.25,783.99].forEach((f,i)=>{const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.connect(g);g.connect(this.ctx.destination);o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.15,n+i*.08);g.gain.exponentialRampToValueAtTime(.01,n+i*.08+.2);o.start(n+i*.08);o.stop(n+i*.08+.25)})}
+  playError(){if(!this.soundOn)return;this.init();if(!this.ctx)return;const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.connect(g);g.connect(this.ctx.destination);o.type='sawtooth';o.frequency.setValueAtTime(220,this.ctx.currentTime);o.frequency.exponentialRampToValueAtTime(140,this.ctx.currentTime+.2);g.gain.setValueAtTime(.15,this.ctx.currentTime);g.gain.exponentialRampToValueAtTime(.01,this.ctx.currentTime+.2);o.start();o.stop(this.ctx.currentTime+.2)}
+  playCheer(){if(!this.soundOn)return;this.playSuccess();setTimeout(()=>this.playSuccess(),250)}
+  speak(t){if(!this.speechOn||!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=.95;window.speechSynthesis.speak(u)}
+}
+const audio=new SoundEngine();
+
+/* =========================================================================
+   KONFETİ
+   ========================================================================= */
+function launchConfetti(){
+  const canvas=document.getElementById('confettiCanvas');if(!canvas)return;
+  const ctx=canvas.getContext('2d');canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+  const p=[];const colors=['#3b4cf0','#10b981','#f59e0b','#ef4444','#ec4899','#8b5cf6'];
+  for(let i=0;i<70;i++){p.push({x:canvas.width/2,y:canvas.height/2,r:Math.random()*6+4,dx:(Math.random()-.5)*12,dy:(Math.random()-.7)*14,color:colors[Math.floor(Math.random()*colors.length)],tilt:Math.random()*10,tiltAngle:0,tiltAngleInc:(Math.random()*.07)+.05})}
+  let f=0;
+  function render(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    p.forEach(q=>{q.tiltAngle+=q.tiltAngleInc;q.y+=(Math.cos(q.tiltAngle)+1+q.r/2)/2+q.dy*.1;q.x+=Math.sin(q.tiltAngle)*2+q.dx*.1;q.dy+=.15;ctx.beginPath();ctx.lineWidth=q.r;ctx.strokeStyle=q.color;ctx.moveTo(q.x+q.tilt+q.r/4,q.y);ctx.lineTo(q.x+q.tilt,q.y+q.tilt+q.r/4);ctx.stroke()});
+    f++;if(f<90)requestAnimationFrame(render);else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  render();
+}
+
+/* =========================================================================
+   YARDIMCILAR
+   ========================================================================= */
+function escapeHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function todayKey(){return new Date().toISOString().slice(0,10)}
+function allWords(){return LEVELS.flatMap(l=>l.words)}
+function getFullDictionary(){
+  const levelItems=LEVELS.flatMap(lvl=>lvl.words.map(w=>({...w,category:lvl.name,categoryIcon:lvl.icon,levelId:lvl.id,themeColor:lvl.themeColor})));
+  const extraItems=EXTRA_DICTIONARY_WORDS.map(w=>({...w,categoryIcon:w.icon||'📘',themeColor:'#0F5E63'}));
+  return [...levelItems,...extraItems];
+}
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function makePw(pw){const salt=crypto.getRandomValues(new Uint32Array(2)).join('-');return 'h1$'+salt+'$'+await sha(salt+pw)}
+async function checkPw(st,pw){if(!st)return false;if(!st.startsWith('h1$'))return st===pw;const[,salt,h]=st.split('$');return(await sha(salt+pw))===h}
+
+/* =========================================================================
+   VERİTABANI & EVRENSEL KALICI MEDYA YÖNETİMİ
+   ========================================================================= */
+const DB_KEY='im_accounts_database';
+const CURRENT_USER_KEY='im_current_user_id';
+const GLOBAL_VIDEO_LINKS_KEY='im_universal_video_links_v1';
+
+// Evrensel (tüm kullanıcılar ve çocuk modları için ortak & kalıcı) video/görsel linkleri
+function getCustomVideoLinks(){
+  try{
+    const globalRaw=localStorage.getItem(GLOBAL_VIDEO_LINKS_KEY);
+    if(globalRaw)return JSON.parse(globalRaw);
+    // Eski kayıt varsa evrensel anahtara taşı
+    const legacyRaw=localStorage.getItem('im_video_links');
+    if(legacyRaw){
+      localStorage.setItem(GLOBAL_VIDEO_LINKS_KEY,legacyRaw);
+      return JSON.parse(legacyRaw);
+    }
+    return {};
+  }catch(e){return{}}
+}
+function saveCustomVideoLink(wordId,url){
+  const links=getCustomVideoLinks();
+  if(url&&url.trim())links[wordId]=url.trim();
+  else delete links[wordId];
+  localStorage.setItem(GLOBAL_VIDEO_LINKS_KEY,JSON.stringify(links));
+  localStorage.setItem('im_video_links',JSON.stringify(links));
+}
+function normalizeVideoUrl(url){
+  if(!url)return{type:'none',src:'',watchUrl:''};
+  const u=url.trim();
+  // YouTube (watch, youtu.be, embed, shorts, live) desteği
+  const ytMatch=u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  if(ytMatch){
+    const vidId=ytMatch[1];
+    return{
+      type:'iframe',
+      src:`https://www.youtube.com/embed/${vidId}?rel=0&modestbranding=1`,
+      watchUrl:`https://www.youtube.com/watch?v=${vidId}`
+    };
+  }
+  if(/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(u)||u.startsWith('blob:')||u.startsWith('data:video'))return{type:'video',src:u,watchUrl:u};
+  if(/\.(png|jpe?g|gif|webp|svg)(\?.*)?$/i.test(u)||u.startsWith('data:image'))return{type:'image',src:u,watchUrl:u};
+  return{type:'external',src:u,watchUrl:u};
+}
+
+// Aktif Blob URL'lerini yönet (bellek sızıntısını önlerken yeniden çizimlerde güvenli kalır)
+const _activeBlobUrls=[];
+function createSafeBlobUrl(blob){
+  const u=URL.createObjectURL(blob);
+  _activeBlobUrls.push(u);
+  if(_activeBlobUrls.length>150){
+    const old=_activeBlobUrls.shift();
+    try{URL.revokeObjectURL(old)}catch(e){}
+  }
+  return u;
+}
+
+async function mountSignVideo(containerId,wordObj,options={}){
+  const box=document.getElementById(containerId);
+  if(!box||!wordObj)return;
+  const height=options.height||260;
+
+  // 1. IndexedDB'ye yüklenmiş EVRENSEL ve KALICI video/görsel dosyaları
+  let uploadedMedia=[];
+  try{
+    uploadedMedia=await mediaList(wordObj.id);
+  }catch(e){}
+
+  const uploadedVideos=uploadedMedia.filter(m=>m.type.startsWith('video/'));
+  const uploadedImages=uploadedMedia.filter(m=>m.type.startsWith('image/'));
+
+  const savedLinks=getCustomVideoLinks();
+  const rawUrl=savedLinks[wordObj.id]||wordObj.videoUrl||'';
+  const parsed=normalizeVideoUrl(rawUrl);
+
+  let blocks=[];
+
+  // A) Yüklü Video Dosyası (Varsa en üstte oynatılır)
+  if(uploadedVideos.length>0){
+    const latest=uploadedVideos[uploadedVideos.length-1];
+    const blobUrl=createSafeBlobUrl(latest.blob);
+    blocks.push(`
+      <div style="background:#0f172a;border:3px solid var(--ink);border-radius:16px;overflow:hidden;margin-bottom:10px;">
+        <video src="${blobUrl}" controls loop muted playsinline autoplay
+          style="width:100%;max-height:${height}px;display:block;background:#000;"></video>
+        <div style="padding:8px 12px;background:#1e293b;color:#e2e8f0;font-size:.78rem;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span>🎬 Kalıcı Video: <b>${escapeHtml(latest.name)}</b></span>
+          <a href="${wordObj.egoUrl||EGO_VIDEOS_URL}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-weight:700;text-decoration:none;">EGO Portalı ↗</a>
+        </div>
+      </div>`);
+  }
+
+  // B) Kayıtlı YouTube / MP4 / Görsel URL'si
+  if(parsed.type==='iframe'){
+    const isLocalFile=window.location.protocol==='file:';
+    blocks.push(`
+      <div style="background:#0f172a;border:3px solid var(--ink);border-radius:16px;overflow:hidden;margin-bottom:10px;">
+        ${isLocalFile?`
+          <div style="background:#fef3c7;color:#92400e;padding:6px 12px;font-size:.75rem;font-weight:700;border-bottom:1px solid #f59e0b;">
+            ⚠️ Dosyayı yerel klasörden (file://) açtınız. YouTube Hata 153 verirse sağ alttan açın veya VS Code Live Server kullanın.
+          </div>
+        `:''}
+        <iframe
+          src="${escapeHtml(parsed.src)}"
+          title="${escapeHtml(wordObj.word)}"
+          style="width:100%;height:${height}px;border:none;display:block;background:#000;"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+        <div style="padding:8px 12px;background:#1e293b;color:#e2e8f0;font-size:.78rem;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span>▶️ YouTube Videosu: <b>${escapeHtml(wordObj.word)}</b></span>
+          <a href="${escapeHtml(parsed.watchUrl)}" target="_blank" rel="noopener noreferrer" style="color:#f87171;font-weight:700;text-decoration:none;">YouTube'da Aç ↗</a>
+        </div>
+      </div>`);
+  }else if(parsed.type==='video'){
+    blocks.push(`
+      <div style="background:#0f172a;border:3px solid var(--ink);border-radius:16px;overflow:hidden;margin-bottom:10px;">
+        <video src="${escapeHtml(parsed.src)}" controls loop muted playsinline
+          style="width:100%;max-height:${height}px;display:block;background:#000;"></video>
+        <div style="padding:8px 12px;background:#1e293b;color:#e2e8f0;font-size:.78rem;display:flex;justify-content:space-between;align-items:center;">
+          <span>🎬 Bağlantılı Video: <b>${escapeHtml(wordObj.word)}</b></span>
+          <a href="${escapeHtml(parsed.watchUrl)}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-weight:700;text-decoration:none;">Yeni Sekmede Aç ↗</a>
+        </div>
+      </div>`);
+  }else if(parsed.type==='image'){
+    blocks.push(`
+      <div style="background:#fff;border:3px solid var(--ink);border-radius:16px;overflow:hidden;margin-bottom:10px;text-align:center;">
+        <img src="${escapeHtml(parsed.src)}" alt="${escapeHtml(wordObj.word)}"
+          style="width:100%;max-height:${height}px;object-fit:contain;display:block;background:#f8fafc;">
+      </div>`);
+  }else if(parsed.type==='external'){
+    blocks.push(`
+      <div style="background:#eff6ff;border:2px solid var(--primary);border-radius:14px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span style="font-size:.82rem;font-weight:700;color:var(--ink);">🔗 Kayıtlı Harici Bağlantı</span>
+        <a class="btn btn-sm btn-primary" href="${escapeHtml(parsed.src)}" target="_blank" rel="noopener noreferrer">Bağlantıyı Aç ↗</a>
+      </div>`);
+  }
+
+  // C) Yüklü Görsel / GIF Dosyaları (Varsa hepsi galeri olarak kalıcı görünür)
+  if(uploadedImages.length>0){
+    blocks.push(`
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px;">
+        ${uploadedImages.map(img=>{
+          const imgUrl=createSafeBlobUrl(img.blob);
+          return `
+            <div style="background:#fff;border:2px solid var(--ink);border-radius:14px;overflow:hidden;">
+              <img src="${imgUrl}" alt="${escapeHtml(img.name)}" style="width:100%;max-height:${height}px;object-fit:contain;display:block;background:#f8fafc;">
+              <div style="padding:4px 8px;font-size:.7rem;color:#475569;text-align:center;background:#f1f5f9;">🖼️ ${escapeHtml(img.name)}</div>
+            </div>`;
+        }).join('')}
+      </div>`);
+  }
+
+  if(blocks.length>0){
+    box.innerHTML=blocks.join('');
+    return;
+  }
+
+  // D) Henüz medya yoksa varsayılan kutu
+  box.innerHTML=`
+    <div style="background:#f8fafc;border:2px dashed #94a3b8;border-radius:16px;padding:16px;text-align:center;">
+      <div style="font-size:2.2rem;margin-bottom:4px;">🎬</div>
+      <div style="font-weight:800;font-size:.95rem;color:var(--ink);margin-bottom:4px;">"${escapeHtml(wordObj.word)}" İşaret Medyası</div>
+      <p style="font-size:.82rem;color:#475569;margin-bottom:12px;">
+        Bu işaret için henüz uygulama içi görsel veya video eklenmemiş. Ebeveyn Portalı'ndan eklediğiniz medya tüm kullanıcılarda kalıcı olarak görünür.
+      </p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <a class="btn btn-sm btn-primary" href="${wordObj.egoUrl||EGO_VIDEOS_URL}" target="_blank" rel="noopener noreferrer">🎥 EGO Temel İletişim Videoları ↗</a>
+        ${AppState.isAuthenticated&&!AppState.isGuestKid
+          ?`<button type="button" class="btn btn-sm btn-yellow" onclick="closeModal();setAdultTab('materials')">📤 Görsel / Video Ekle</button>`
+          :''}
+      </div>
+    </div>`;
+}
+
+function makeDefaultAccount(){
+  const childId='child_default_1';
+  return{
+    id:'adult_default_001',username:'ebeveyn',password:'1234',name:'Ömer Öğretmen',
+    email:'omer@isaretmacerasi.com',avatar:'👨‍🏫',
+    children:[
+      {id:childId,name:'Can',age:7,avatar:'🦁',progress:{xp:80,stars:{1:3,2:2},streak:3,lastDate:todayKey(),memCompletedCount:2,perfectQuizCount:1,mode:'kids',unlockedBadges:['first_step','streak_2','perfect_quiz'],dailyXp:{}}},
+      {id:'child_default_2',name:'Zeynep',age:5,avatar:'🐰',progress:{xp:40,stars:{1:2},streak:1,lastDate:todayKey(),memCompletedCount:1,perfectQuizCount:0,mode:'kids',unlockedBadges:['first_step'],dailyXp:{}}}
+    ],
+    activeChildId:childId,
+    adultProgress:{xp:120,stars:{1:3,2:3,3:2},streak:4,lastDate:todayKey(),memCompletedCount:3,perfectQuizCount:2,mode:'adult',unlockedBadges:['first_step','star_hunter','streak_2','perfect_quiz'],dailyXp:{}}
+  };
+}
+
+function getDatabaseAccounts(){
+  try{
+    const raw=localStorage.getItem(DB_KEY);
+    if(raw){const parsed=JSON.parse(raw);if(Array.isArray(parsed)&&parsed.length>0)return parsed}
+    const def=makeDefaultAccount();
+    localStorage.setItem(DB_KEY,JSON.stringify([def]));
+    return [def];
+  }catch(e){console.error(e);return []}
+}
+function saveDatabaseAccount(acc){
+  try{
+    if(!acc.id)acc.id='adult_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);
+    const all=getDatabaseAccounts();
+    const idx=all.findIndex(a=>a.id===acc.id);
+    if(idx>=0)all[idx]=acc;else all.push(acc);
+    localStorage.setItem(DB_KEY,JSON.stringify(all));
+    localStorage.setItem(CURRENT_USER_KEY,acc.id);
+  }catch(e){console.error(e)}
+}
+
+/* =========================================================================
+   UYGULAMA DURUMU
+   ========================================================================= */
+let AppState={
+  currentView:'auth',adultTab:'my_lessons',
+  isAuthenticated:false,isGuestKid:false,
+  account:null,activeChild:null,
+  selectedLevel:null,currentSign:null,
+  motionSpeed:1,
+  quizData:null,memoryData:null,
+  matLevel:1,lessonStep:0,
+  dictCategory:'Tümü',dictSearch:''
+};
+
+function loadState(){
+  const all=getDatabaseAccounts();
+  const curId=localStorage.getItem(CURRENT_USER_KEY);
+  const found=curId?all.find(a=>a.id===curId):null;
+  AppState.account=found||all[0]||null;
+  AppState.currentSign=LEVELS[0].words[0];
+  if(!AppState.account)return;
+  if(!AppState.account.avatar)AppState.account.avatar='👨‍🏫';
+  const curChildId=AppState.account.activeChildId||AppState.account.children?.[0]?.id;
+  AppState.activeChild=AppState.account.children?.find(c=>c.id===curChildId)||AppState.account.children?.[0];
+}
+function saveAccount(){if(AppState.account)saveDatabaseAccount(AppState.account)}
+function getActiveProgress(){
+  if(AppState.isAuthenticated&&!AppState.isGuestKid)return AppState.account.adultProgress;
+  if(AppState.activeChild)return AppState.activeChild.progress;
+  return AppState.account.adultProgress;
+}
+function updateProgress(updater){
+  const p=getActiveProgress();
+  updater(p);touchStreak(p);
+  p.unlockedBadges=computeBadges(p);
+  saveAccount();renderHeader();
+}
+function computeBadges(p){
+  const b=[];const totalStars=Object.values(p.stars||{}).reduce((a,c)=>a+c,0);
+  if(totalStars>=1)b.push('first_step');
+  if(totalStars>=10)b.push('star_hunter');
+  if(p.streak>=2)b.push('streak_2');
+  if(p.streak>=5)b.push('streak_5');
+  if(p.xp>=100)b.push('xp_100');
+  if(p.memCompletedCount>=1)b.push('mem_master');
+  if(p.perfectQuizCount>=1)b.push('perfect_quiz');
+  if(LEVELS.every(l=>(p.stars[l.id]||0)>=1))b.push('master');
+  return b;
+}
+function touchStreak(p){
+  const today=todayKey();
+  if(p.lastDate===today)return;
+  const y=new Date();y.setDate(y.getDate()-1);
+  p.streak=(p.lastDate===y.toISOString().slice(0,10))?(p.streak||0)+1:1;
+  p.lastDate=today;
+}
+function trackWord(id,ok){
+  updateProgress(p=>{
+    p.weak=p.weak||{};
+    if(!ok)p.weak[id]=(p.weak[id]||0)+1;
+    else if(p.weak[id]){p.weak[id]--;if(p.weak[id]<=0)delete p.weak[id]}
+  });
+}
+function weakList(p){
+  return Object.entries(p.weak||{}).map(([id,n])=>({w:getFullDictionary().find(x=>x.id===id),n})).filter(x=>x.w).sort((a,b)=>b.n-a.n);
+}
+function dailySign(){
+  const d=new Date();
+  const day=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/86400000);
+  const all=allWords();return all[day%all.length];
+}
+
+/* =========================================================================
+   ROUTER
+   ========================================================================= */
+function navTo(view,param=null){
+  audio.playTap();
+  AppState.currentView=view;
+  if(param&&view==='level_hub')AppState.selectedLevel=param;
+  renderHeader();
+  renderMain();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* =========================================================================
+   HEADER
+   ========================================================================= */
+function renderHeader(){
+  const header=document.getElementById('mainHeader');
+  const headerActions=document.getElementById('headerActions');
+  const body=document.body;
+  const adultMode=AppState.isAuthenticated&&!AppState.isGuestKid;
+  body.classList.toggle('adult-active',adultMode);
+  body.classList.toggle('kids-active',!adultMode);
+
+  if(AppState.currentView==='auth'||AppState.currentView==='register'){
+    header.style.display='none';return;
+  }
+  header.style.display='flex';
+
+  const prog=getActiveProgress();
+  const totalStars=Object.values(prog.stars||{}).reduce((a,b)=>a+b,0);
+  let html='';
+
+  const switchHtml=`
+    <button type="button" class="mode-switch ${adultMode?'adult':''}"
+      role="switch" aria-checked="${adultMode}" aria-label="Mod değiştir"
+      onclick="toggleModeSwitch()">
+      <span class="thumb"></span>
+      <span>🧒 Çocuk</span>
+      <span>🔒 Ebeveyn</span>
+    </button>`;
+
+  if(adultMode){
+    const av=AppState.account.avatar||'👨‍🏫';
+    html+=`
+      <div class="stat-chip" style="background:#E3EFEF;color:#0F5E63;border-color:#0F5E63;">${av} <b>${escapeHtml(AppState.account.name||AppState.account.username)}</b></div>
+      ${switchHtml}
+      <button class="btn btn-sm" onclick="navTo('adult_dashboard')">📊 Portal</button>
+      <button class="btn btn-sm" onclick="navTo('dictionary')">📚 TİD Sözlük</button>
+      <button class="btn btn-sm" onclick="navTo('kids_map')">🗺️ Harita</button>
+      <button class="btn btn-sm" onclick="navTo('profile')">👤 Profil</button>
+      <button class="btn btn-sm" onclick="navTo('about')">📖 Rehber</button>
+      <button class="btn btn-sm" onclick="handleLogout()">🚪 Çıkış</button>`;
+  }else{
+    const cn=AppState.activeChild?.name||'Misafir Çocuk';
+    const ca=AppState.activeChild?.avatar||'🦁';
+    html+=`
+      <div class="stat-chip" style="background:#FFE6B8;">${ca} <b>${escapeHtml(cn)}</b></div>
+      <div class="stat-chip" style="background:#CFF5E4;">⭐ ${totalStars}</div>
+      <div class="stat-chip" style="background:#FFD6E8;">🔥 ${prog.streak}g</div>
+      ${switchHtml}
+      <button class="btn btn-sm btn-yellow" onclick="navTo('dictionary')">📚 TİD Sözlük</button>
+      <button class="btn btn-sm" onclick="navTo('alphabet')">🔤 Alfabe</button>
+      <button class="btn btn-sm" onclick="navTo('badges')">🏆 Rozetler</button>
+      <button class="btn btn-sm" onclick="navTo('weak')">🔁 Tekrar${Object.keys(prog.weak||{}).length?' ('+Object.keys(prog.weak).length+')':''}</button>
+      <button class="btn btn-sm" onclick="navTo('profile')">👤 Profil</button>
+      <button class="btn btn-sm btn-primary" onclick="openParentAuthModal()">🔒 Ebeveyn Girişi</button>`;
+  }
+  html+=`<button class="btn btn-sm" onclick="toggleSound()">${audio.soundOn?'🔊':'🔇'}</button>`;
+  headerActions.innerHTML=html;
+
+  const bs=document.getElementById('brandSub');
+  if(bs)bs.textContent=adultMode?'Ebeveyn portalı':'Türk İşaret Dili (TİD)';
+}
+
+function toggleModeSwitch(){
+  audio.playTap();
+  const adultMode=AppState.isAuthenticated&&!AppState.isGuestKid;
+  if(adultMode){
+    if(AppState.account?.children?.length)switchToChildMode(AppState.account.activeChildId);
+    else openParentAuthModal();
+  }else openParentAuthModal();
+}
+function toggleSound(){audio.soundOn=!audio.soundOn;audio.speechOn=audio.soundOn;audio.playTap();renderHeader()}
+function handleLogout(){audio.playTap();AppState.isAuthenticated=false;AppState.isGuestKid=false;navTo('auth')}
+
+/* =========================================================================
+   MAIN RENDER
+   ========================================================================= */
+function renderMain(){
+  const c=document.getElementById('appContainer');
+  switch(AppState.currentView){
+    case 'auth': renderAuthScreen(c); break;
+    case 'register': renderRegisterScreen(c); break;
+    case 'adult_dashboard': renderAdultDashboard(c); break;
+    case 'kids_map':
+    case 'home': renderKidsMap(c); break;
+    case 'level_hub': renderLevelHub(c); break;
+    case 'learn': renderLearnCards(c); break;
+    case 'lesson': renderLessonView(c); break;
+    case 'quiz': renderQuizView(c); break;
+    case 'memory': renderMemoryGame(c); break;
+    case 'dictionary': renderDictionaryView(c); break;
+    case 'alphabet': renderAlphabetView(c); break;
+    case 'badges': renderBadgesView(c); break;
+    case 'profile': renderProfileView(c); break;
+    case 'about': renderAboutView(c); break;
+    case 'weak': renderWeakView(c); break;
+    default: renderKidsMap(c);
+  }
+}
+
+/* =========================================================================
+   AUTH
+   ========================================================================= */
+let authFlash='',authPrefill='',authFails=0,authLockUntil=0;
+
+function renderAuthScreen(container){
+  const flash=authFlash,pre=authPrefill;authFlash='';authPrefill='';
+  container.innerHTML=`
+    <div class="auth-container">
+      <div class="sticker-card sticker-card-lg" style="text-align:center;border:3px solid var(--ink);border-radius:28px;box-shadow:5px 5px 0 var(--ink);background:#fff;padding:28px;">
+        <div style="width:72px;height:72px;border-radius:20px;background:var(--primary);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);display:grid;place-items:center;font-size:2rem;margin:0 auto 12px;">👋</div>
+        <h1 class="font-display" style="font-size:2rem;margin-bottom:4px;">İşaret Macerası</h1>
+        <p style="font-size:.9rem;color:#475569;margin-bottom:18px;">Türk İşaret Dili · Ebeveyn / Öğretmen girişi</p>
+        ${flash?`<div class="success-box">✅ ${escapeHtml(flash)}</div>`:''}
+        <div id="authErrorBox" style="display:none;" class="error-box"></div>
+        <form onsubmit="handleLogin(event)">
+          <div class="form-group" style="text-align:left;">
+            <label for="authUsername">Kullanıcı adı veya e-posta</label>
+            <input type="text" id="authUsername" class="form-control" autocomplete="username" value="${escapeHtml(pre)}" required>
+          </div>
+          <div class="form-group" style="text-align:left;">
+            <label for="authPassword">Şifre</label>
+            <input type="password" id="authPassword" class="form-control" autocomplete="current-password" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:6px;">Giriş Yap ➔</button>
+        </form>
+        <div style="margin-top:18px;padding-top:14px;border-top:2px dashed #cbd5e1;font-size:.88rem;color:#475569;">
+          Hesabınız yok mu? <button type="button" class="btn btn-sm btn-yellow" style="margin-left:6px;" onclick="navTo('register')">📝 Kayıt Ol</button>
+        </div>
+        <div style="margin-top:12px;padding-top:12px;border-top:2px dashed #cbd5e1;">
+          <button type="button" class="btn btn-sm" style="width:100%;" onclick="startGuestChild()">🧒 Misafir Çocuk Modunda Oyna</button>
+        </div>
+        <div style="margin-top:10px;font-size:.72rem;color:#94a3b8;">Demo giriş: <b>ebeveyn</b> / <b>1234</b></div>
+      </div>
+    </div>`;
+  const el=document.getElementById(pre?'authPassword':'authUsername');if(el)el.focus();
+}
+async function handleLogin(e){
+  e.preventDefault();
+  const err=document.getElementById('authErrorBox');
+  const fail=m=>{audio.playError();err.style.display='block';err.innerText=m};
+  if(Date.now()<authLockUntil)return fail('Çok fazla hatalı deneme. '+Math.ceil((authLockUntil-Date.now())/1000)+' saniye sonra tekrar deneyin.');
+  const u=document.getElementById('authUsername').value.trim().toLowerCase();
+  const p=document.getElementById('authPassword').value;
+  const a=getDatabaseAccounts().find(x=>x.username.toLowerCase()===u||(x.email&&x.email.toLowerCase()===u));
+  if(!a||!(await checkPw(a.password,p))){
+    if(++authFails>=5){authFails=0;authLockUntil=Date.now()+30000}
+    return fail('Kullanıcı adı veya şifre hatalı.');
+  }
+  authFails=0;
+  if(!a.password.startsWith('h1$'))a.password=await makePw(p);
+  AppState.account=a;
+  AppState.activeChild=a.children?.find(c=>c.id===a.activeChildId)||a.children?.[0];
+  AppState.isAuthenticated=true;AppState.isGuestKid=false;
+  saveAccount();audio.playSuccess();navTo('adult_dashboard');
+}
+function renderRegisterScreen(container){
+  const inp=(id,label,type,ph,ac)=>`
+    <div class="form-group" style="text-align:left;">
+      <label for="${id}">${label}</label>
+      <input type="${type}" id="${id}" class="form-control" placeholder="${ph}" autocomplete="${ac}" required>
+    </div>`;
+  container.innerHTML=`
+    <div class="auth-container">
+      <div class="sticker-card sticker-card-lg" style="text-align:center;padding:28px;background:#fff;border:3px solid var(--ink);border-radius:28px;box-shadow:5px 5px 0 var(--ink);">
+        <div style="font-size:3rem;margin-bottom:8px;">📝</div>
+        <h1 class="font-display" style="font-size:1.8rem;margin-bottom:14px;">Kayıt Ol</h1>
+        <div id="authErrorBox" style="display:none;" class="error-box"></div>
+        <div id="authSuccessBox" style="display:none;" class="success-box"></div>
+        <form id="regForm" onsubmit="handleRegister(event)">
+          ${inp('regName','Ad Soyad','text','Örn: Ayşe Yılmaz','name')}
+          ${inp('regUser','Kullanıcı adı','text','3-20 karakter','username')}
+          ${inp('regEmail','E-posta','email','ornek@eposta.com','email')}
+          ${inp('regPass','Şifre','password','En az 6 karakter','new-password')}
+          ${inp('regPass2','Şifre (tekrar)','password','Şifreyi tekrar girin','new-password')}
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:6px;">Kayıt Ol ➔</button>
+        </form>
+        <div style="margin-top:18px;padding-top:14px;border-top:2px dashed #cbd5e1;font-size:.88rem;color:#475569;">
+          Zaten hesabınız var mı? <button type="button" class="btn btn-sm" style="margin-left:6px;" onclick="navTo('auth')">🔑 Giriş Yap</button>
+        </div>
+      </div>
+    </div>`;
+}
+async function handleRegister(e){
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value;
+  const err=document.getElementById('authErrorBox'),ok=document.getElementById('authSuccessBox');
+  const fail=m=>{audio.playError();err.style.display='block';err.innerText=m};
+  const name=v('regName').trim(),user=v('regUser').trim(),mail=v('regEmail').trim().toLowerCase(),p1=v('regPass');
+  if(!/^[a-zA-Z0-9_.]{3,20}$/.test(user))return fail('Kullanıcı adı 3-20 karakter olmalı; harf, rakam, _ ve . kullanılabilir.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))return fail('Geçerli bir e-posta adresi girin.');
+  if(p1.length<6)return fail('Şifre en az 6 karakter olmalı.');
+  if(p1!==v('regPass2'))return fail('Şifreler birbiriyle uyuşmuyor.');
+  const all=getDatabaseAccounts();
+  if(all.some(a=>a.username.toLowerCase()===user.toLowerCase()))return fail('Bu kullanıcı adı zaten alınmış.');
+  if(all.some(a=>a.email&&a.email.toLowerCase()===mail))return fail('Bu e-posta adresiyle zaten bir hesap var.');
+  err.style.display='none';
+  document.querySelector('#regForm button[type=submit]').disabled=true;
+  const today=todayKey();
+  const mk=mode=>({xp:0,stars:{},streak:1,lastDate:today,memCompletedCount:0,perfectQuizCount:0,mode,unlockedBadges:[],dailyXp:{}});
+  const childId='child_'+Date.now();
+  saveDatabaseAccount({
+    id:'adult_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),
+    username:user,name,email:mail,password:await makePw(p1),avatar:'👨‍🏫',
+    children:[{id:childId,name:'Öğrenci',avatar:'🦁',age:7,progress:mk('kids')}],
+    activeChildId:childId,adultProgress:mk('adult')
+  });
+  audio.playSuccess();ok.style.display='block';
+  ok.innerText='✅ Başarıyla kaydedildi! Giriş sayfasına yönlendiriliyorsunuz...';
+  authFlash='Başarıyla kaydedildi! Şimdi giriş yapabilirsiniz.';authPrefill=user;
+  setTimeout(()=>navTo('auth'),1800);
+}
+function startGuestChild(){
+  audio.playTap();
+  const all=getDatabaseAccounts();
+  if(!AppState.account)AppState.account=all[0];
+  AppState.activeChild=AppState.account.children?.[0]||{id:'guest',name:'Misafir',avatar:'🦁',progress:{xp:0,stars:{},streak:1,lastDate:todayKey(),memCompletedCount:0,perfectQuizCount:0,unlockedBadges:[],dailyXp:{}}};
+  AppState.isAuthenticated=false;AppState.isGuestKid=true;
+  navTo('kids_map');
+}
+
+/* =========================================================================
+   KIDS MAP
+   ========================================================================= */
+function renderKidsMap(container){
+  const prog=getActiveProgress();
+  const childName=AppState.activeChild?.name||'Can';
+  let nextLevel=LEVELS.find(l=>(prog.stars[l.id]||0)===0)||LEVELS[0];
+  const nextSignCount=nextLevel.words.length;
+
+  const palette=['#DDE3FF','#CFF5E4','#FFE6B8','#FFD6E8','#E0E7FF','#FCE7F3'];
+  const numColors=['#3B4CF0','#0B8A5F','#B45309','#EC4899','#7C3AED','#DC2626'];
+
+  container.innerHTML=`
+    <div style="max-width:1200px;margin:0 auto;width:100%;">
+      <section class="kid-hero">
+        <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;">
+          <h1>Merhaba ${escapeHtml(childName)}!</h1>
+          <p>${escapeHtml(nextLevel.name)} seviyesinde ${nextSignCount} yeni işaret seni bekliyor.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
+            <button type="button" class="btn btn-primary btn-lg" style="font-size:1.1rem;padding:12px 26px;" onclick="openLevelHub(${nextLevel.id})">Maceraya devam et ➔</button>
+            <button type="button" class="btn btn-lg" style="background:#fff;" onclick="navTo('dictionary')">📚 Tüm İşaretleri Öğren</button>
+          </div>
+        </div>
+        <div class="hero-badge">👋</div>
+      </section>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 16px;">
+        <h2 style="font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;margin:0;">Macera haritası</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button class="btn btn-yellow" onclick="navTo('dictionary')">📚 TİD Sözlük</button>
+          <button class="btn" onclick="navTo('alphabet')">🔤 Alfabe</button>
+          <button class="btn" onclick="navTo('badges')">🏆 Rozetler</button>
+          <button class="btn" onclick="navTo('weak')">🔁 Tekrar${Object.keys(prog.weak||{}).length?' ('+Object.keys(prog.weak).length+')':''}</button>
+        </div>
+      </div>
+
+      ${todayCardHtml()}
+
+      <div class="map-grid">
+        ${LEVELS.map((lvl,i)=>{
+          const stars=prog.stars[lvl.id]||0;
+          const isUnlocked=lvl.id===1||(prog.stars[lvl.id-1]||0)>=1;
+          const isNext=isUnlocked&&stars===0;
+          const bg=palette[i%palette.length];
+          const numBg=numColors[i%numColors.length];
+          return `
+            <div class="kid-level-card ${!isUnlocked?'locked':''}"
+                 style="${isUnlocked?`background:${bg};`:''}"
+                 onclick="${isUnlocked?`openLevelHub(${lvl.id})`:`audio.playError()`}">
+              <div class="kr">
+                <span class="kn" style="background:${numBg}">${lvl.id}</span>
+                ${stars>0
+                  ?`<span style="font-size:28px;color:#F59E0B;">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></span>`
+                  :isNext
+                    ?`<span style="background:#1E1B4B;color:#fff;border-radius:999px;padding:2px 14px;font-weight:800;font-size:14px;">Sıradaki</span>`
+                    :''}
+              </div>
+              <h3 style="font-size:1.6rem;font-weight:800;margin:6px 0 0;">${lvl.icon} ${lvl.name}</h3>
+              <p style="font-weight:700;color:#3F3A7A;margin:0;">${lvl.difficulty}, ${lvl.words.length} işaret</p>
+              <div style="margin-top:10px;width:100%;">
+                ${isUnlocked
+                  ?`<button class="btn" style="width:100%;${isNext?'background:#FFC83D;':''}">${stars>0?'Tekrar oyna':'Başla'}</button>`
+                  :`<div style="display:flex;align-items:center;gap:8px;font-weight:700;color:#475569;min-height:48px;">🔒 Önce Seviye ${lvl.id-1}'i bitir</div>`}
+              </div>
+            </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+}
+
+function todayCardHtml(){
+  const p=getActiveProgress();
+  const goal=p.dailyGoal||30;
+  const xp=(p.dailyXp||{})[todayKey()]||0;
+  const pct=Math.min(100,Math.round(xp/goal*100));
+  const done=xp>=goal;
+  const s=dailySign();
+  return `
+    <div class="sticker-card" style="margin-bottom:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;align-items:center;">
+      <div style="display:flex;gap:12px;align-items:center;">
+        <div style="font-size:3rem;">${s.emoji}</div>
+        <div>
+          <div style="font-size:.72rem;font-weight:800;color:#6366f1;">✨ GÜNÜN İŞARETİ</div>
+          <div class="font-display" style="font-size:1.4rem;">${s.word}</div>
+          <div style="font-size:.8rem;color:#475569;line-height:1.4;">${s.desc}</div>
+          <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
+            <button class="btn btn-sm" onclick="audio.speak('${s.word}')">🔊 Dinle</button>
+            <button class="btn btn-sm btn-primary" onclick="openDictDetailModal('${s.id}')">🎬 Medyasını Gör</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:.72rem;font-weight:800;color:#6366f1;">🎯 GÜNLÜK HEDEF</div>
+        <div style="font-weight:800;margin:4px 0 8px;">${xp} / ${goal} XP ${done?'🎉 Hedef tamam!':''}</div>
+        <div style="height:16px;background:#e2e8f0;border:2px solid var(--ink);border-radius:999px;overflow:hidden;">
+          <div style="width:${pct}%;height:100%;background:${done?'var(--green)':'var(--primary)'};transition:width .3s;"></div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function openLevelHub(lvlId){
+  const lvl=LEVELS.find(l=>l.id===lvlId);
+  if(lvl){AppState.selectedLevel=lvl;navTo('level_hub')}
+}
+
+/* =========================================================================
+   LEVEL HUB
+   ========================================================================= */
+function renderLevelHub(container){
+  const lvl=AppState.selectedLevel;
+  if(!lvl){navTo('kids_map');return}
+  const prog=getActiveProgress();
+  const stars=prog.stars[lvl.id]||0;
+  container.innerHTML=`
+    <div style="margin-bottom:20px;"><button class="btn btn-sm" onclick="navTo('kids_map')">⬅ Haritaya Dön</button></div>
+    <div class="sticker-card text-center" style="margin-bottom:24px;border-color:${lvl.themeColor};">
+      <div style="font-size:3.5rem;margin-bottom:6px;">${lvl.icon}</div>
+      <h1 class="font-display" style="font-size:2rem;margin-bottom:4px;">${lvl.name}</h1>
+      <p style="font-size:.95rem;color:#475569;margin-bottom:14px;">6 işareti öğren, testte yıldızları kazan!</p>
+      <div style="font-size:1.2rem;font-weight:800;color:#d97706;">Kazanılan Yıldız: ⭐ ${stars} / 3</div>
+      <div style="font-size:.85rem;font-weight:700;margin-top:6px;color:#475569;">${(prog.lessonDone||{})[lvl.id]?'✅ Ders tamamlandı':'📘 Ders seni bekliyor'}</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;">
+      <div class="sticker-card text-center" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <div style="font-size:2.5rem;margin-bottom:8px;">📖</div>
+          <h3 class="font-display" style="font-size:1.3rem;">1. Dersi Öğren</h3>
+          <p style="font-size:.85rem;color:#64748b;margin:8px 0 16px;">Adım adım ders: video, görsel, tarif, el biçimi ve ipuçları.</p>
+        </div>
+        <button class="btn btn-primary" onclick="startLesson()">Dersi Başlat ➔</button>
+      </div>
+      <div class="sticker-card text-center" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <div style="font-size:2.5rem;margin-bottom:8px;">✍️</div>
+          <h3 class="font-display" style="font-size:1.3rem;">2. Yıldız Quizi</h3>
+          <p style="font-size:.85rem;color:#64748b;margin:8px 0 16px;">5 soruluk test. Az hata yap, 3 yıldız kap!</p>
+        </div>
+        <button class="btn btn-yellow" onclick="navTo('quiz')">Quize Başla ➔</button>
+      </div>
+      <div class="sticker-card text-center" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <div style="font-size:2.5rem;margin-bottom:8px;">🧠</div>
+          <h3 class="font-display" style="font-size:1.3rem;">3. Hafıza Oyunu</h3>
+          <p style="font-size:.85rem;color:#64748b;margin:8px 0 16px;">İşaretleri eşleştir, +20 XP kazan!</p>
+        </div>
+        <button class="btn btn-green" onclick="navTo('memory')">Oyunu Oyna ➔</button>
+      </div>
+    </div>`;
+}
+
+function renderLearnCards(container){
+  const lvl=AppState.selectedLevel;
+  if(!lvl){navTo('kids_map');return}
+  container.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+      <button class="btn btn-sm" onclick="navTo('level_hub')">⬅ Seviye Merkezi</button>
+      <button class="btn btn-sm btn-yellow" onclick="navTo('quiz')">Quize Geç ➔</button>
+    </div>
+    <div style="text-align:center;margin-bottom:20px;">
+      <h2 class="font-display" style="font-size:1.8rem;">📖 ${lvl.name} - Kartları Çevir</h2>
+      <p style="font-size:.9rem;color:#475569;">Karta tıklayarak işaretin tarifini gör!</p>
+    </div>
+    <div class="card-grid">
+      ${lvl.words.map(w=>`
+        <div class="flip-card" onclick="flipCard(this,'${w.word}')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div style="font-size:4rem;margin-bottom:10px;">${w.emoji}</div>
+              <h3 class="font-display" style="font-size:1.4rem;">${w.word}</h3>
+              <div style="font-size:.75rem;color:#64748b;margin-top:10px;background:#f1f5f9;padding:4px 8px;border-radius:8px;">Çevirmek için dokun 🔄</div>
+            </div>
+            <div class="flip-card-back">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <h4 class="font-display" style="font-size:1.2rem;color:var(--primary);">${w.word}</h4>
+                  <span style="font-size:1.5rem;">${w.emoji}</span>
+                </div>
+                <p style="font-size:.85rem;line-height:1.5;color:#334155;">${w.desc}</p>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:.75rem;color:#64748b;border-top:1px solid #e2e8f0;padding-top:6px;width:100%;">
+                <span>🖐️ <b>${w.handShape||'B Eli'}</b></span>
+                <button class="btn btn-sm btn-primary" onclick="event.stopPropagation();openDictDetailModal('${w.id}')">🎬 Medya</button>
+              </div>
+            </div>
+          </div>
+        </div>`).join('')}
+    </div>`;
+}
+function flipCard(el,word){audio.playTap();el.classList.toggle('flipped');if(el.classList.contains('flipped'))audio.speak(word)}
+
+/* =========================================================================
+   KAPSAMLI TİD ÖĞRENME & SÖZLÜK KÜTÜPHANESİ
+   ========================================================================= */
+function renderDictionaryView(container){
+  const fullList=getFullDictionary();
+  const categories=['Tümü',...new Set(fullList.map(item=>item.category))];
+  const activeCat=AppState.dictCategory||'Tümü';
+  const query=(AppState.dictSearch||'').toLocaleLowerCase('tr-TR').trim();
+  const savedLinks=getCustomVideoLinks();
+
+  const filtered=fullList.filter(item=>{
+    const matchCat=activeCat==='Tümü'||item.category===activeCat;
+    const matchQuery=!query||
+      item.word.toLocaleLowerCase('tr-TR').includes(query)||
+      item.desc.toLocaleLowerCase('tr-TR').includes(query)||
+      (item.handShape||'').toLocaleLowerCase('tr-TR').includes(query);
+    return matchCat&&matchQuery;
+  });
+
+  const ret=AppState.isAuthenticated&&!AppState.isGuestKid?'adult_dashboard':'kids_map';
+
+  container.innerHTML=`
+    <div style="max-width:1120px;margin:0 auto;width:100%;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+        <button class="btn btn-sm" onclick="navTo('${ret}')">⬅ Geri Dön</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-sm" onclick="navTo('alphabet')">🔤 Parmak Alfabesi</button>
+          <a class="btn btn-sm btn-primary" href="${EGO_VIDEOS_URL}" target="_blank" rel="noopener noreferrer">🎥 EGO Temel İletişim Videoları ↗</a>
+        </div>
+      </div>
+
+      <div class="sticker-card" style="margin-bottom:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+          <div>
+            <h1 class="font-display" style="font-size:1.9rem;margin-bottom:4px;">📚 TİD Öğrenme & İşaret Sözlüğü</h1>
+            <p style="font-size:.9rem;color:#475569;margin:0;">
+              Selamlaşmadan aile terimlerine, sayılardan duygulara kadar bütün işaretleri kategoriye göre inceleyin; eklenen görsel ve videolar kalıcı olarak burada yer alır.
+            </p>
+          </div>
+          <span class="stat-chip">Toplam ${filtered.length} İşaret</span>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-bottom:14px;">
+          <input type="text" id="dictSearchInput" class="form-control"
+            placeholder="Kelime, el biçimi veya açıklama ara (Örn: Merhaba, Anne, Dede, Su, B Eli)..."
+            value="${escapeHtml(AppState.dictSearch||'')}"
+            oninput="handleDictSearch(this.value)">
+          ${query?`<button class="btn btn-sm" onclick="handleDictSearch('')">Temizle ✕</button>`:''}
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${categories.map(cat=>{
+            const isSel=activeCat===cat;
+            const icon=cat==='Tümü'?'🌐':(fullList.find(x=>x.category===cat)?.categoryIcon||'📌');
+            return `<button type="button" class="btn btn-sm ${isSel?'btn-primary':''}" onclick="setDictCategory('${escapeHtml(cat)}')">${icon} ${escapeHtml(cat)}</button>`;
+          }).join('')}
+        </div>
+      </div>
+
+      ${filtered.length===0?`
+        <div class="sticker-card text-center" style="padding:40px 20px;">
+          <div style="font-size:3rem;margin-bottom:8px;">🔍</div>
+          <h3 class="font-display" style="font-size:1.4rem;">Aradığınız kriterde işaret bulunamadı</h3>
+          <p style="font-size:.9rem;color:#64748b;margin-top:4px;">Farklı bir kelime deneyin veya "Tümü" kategorisini seçin.</p>
+        </div>
+      `:`
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;">
+          ${filtered.map(w=>{
+            const hasLink=Boolean(savedLinks[w.id]||w.videoUrl);
+            return `
+            <div class="sticker-card dict-card" style="display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;"
+              onclick="openDictDetailModal('${w.id}')">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:6px;">
+                  <span style="font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:999px;background:#e0e7ff;color:#3730a3;">
+                    ${w.categoryIcon} ${escapeHtml(w.category)}
+                  </span>
+                  <div style="display:flex;align-items:center;gap:4px;">
+                    <span id="dictBadge_${w.id}" style="font-size:.68rem;font-weight:800;padding:2px 7px;border-radius:999px;background:${hasLink?'#dcfce7':'#f1f5f9'};color:${hasLink?'#166534':'#64748b'};">
+                      ${hasLink?'🎬 Medya Hazır':'📄 Tarif'}
+                    </span>
+                    <button type="button" class="btn btn-sm" onclick="event.stopPropagation();audio.speak('${escapeHtml(w.word)}')" title="Sesli Dinle">🔊</button>
+                  </div>
+                </div>
+
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+                  <div style="font-size:2.8rem;line-height:1;">${w.emoji}</div>
+                  <div>
+                    <h3 class="font-display" style="font-size:1.35rem;margin:0;line-height:1.2;">${escapeHtml(w.word)}</h3>
+                    <div style="font-size:.75rem;color:#64748b;margin-top:2px;">🖐️ ${escapeHtml(w.handShape||'B Eli')}</div>
+                  </div>
+                </div>
+
+                <p style="font-size:.84rem;color:#334155;line-height:1.5;margin-bottom:12px;">${escapeHtml(w.desc)}</p>
+              </div>
+
+              <div style="padding-top:10px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;font-size:.78rem;font-weight:700;color:var(--primary);">
+                <span>🎬 Videoyu & Görseli Aç</span>
+                <span>➔</span>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      `}
+    </div>`;
+
+  // IndexedDB'de yüklü evrensel görsel/video varsa kart rozetini güncelle
+  mediaList().then(all=>{
+    const wordIdsWithMedia=new Set(all.map(m=>m.wordId));
+    wordIdsWithMedia.forEach(wid=>{
+      const badge=document.getElementById('dictBadge_'+wid);
+      if(badge){
+        badge.style.background='#dcfce7';
+        badge.style.color='#166534';
+        badge.textContent='🎬 Medya Hazır';
+      }
+    });
+  }).catch(()=>{});
+}
+
+function setDictCategory(cat){
+  audio.playTap();
+  AppState.dictCategory=cat;
+  renderMain();
+}
+
+function handleDictSearch(val){
+  AppState.dictSearch=val;
+  renderMain();
+  const inp=document.getElementById('dictSearchInput');
+  if(inp){inp.focus();inp.setSelectionRange(val.length,val.length)}
+}
+
+function openDictDetailModal(wordId){
+  audio.playTap();
+  const w=getFullDictionary().find(x=>x.id===wordId);
+  if(!w)return;
+
+  const m=document.getElementById('modalContainer');
+  m.style.display='flex';
+  m.className='modal-overlay';
+  m.innerHTML=`
+    <div class="modal-box" style="max-width:560px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:2.2rem;">${w.emoji}</span>
+          <div>
+            <h3 class="font-display" style="font-size:1.5rem;margin:0;">${escapeHtml(w.word)}</h3>
+            <span style="font-size:.75rem;font-weight:700;color:#64748b;">${w.categoryIcon||'📘'} ${escapeHtml(w.category||'TİD Sözlük')}</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-sm" onclick="audio.speak('${escapeHtml(w.word)}')">🔊 Seslendir</button>
+          <button class="btn btn-sm" onclick="closeModal()">✕</button>
+        </div>
+      </div>
+
+      <div id="dictModalVideo" style="margin-bottom:14px;"></div>
+
+      <div style="background:#f8fafc;border:2px solid #cbd5e1;border-radius:14px;padding:14px;margin-bottom:14px;">
+        <div style="font-weight:800;font-size:.85rem;color:var(--primary);margin-bottom:4px;">📖 Nasıl Yapılır?</div>
+        <p style="font-size:.92rem;line-height:1.55;color:#1e293b;margin-bottom:10px;">${escapeHtml(w.desc)}</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.82rem;color:#334155;">
+          <div><b>🖐️ El Biçimi:</b> ${escapeHtml(w.handShape||'B Eli')}</div>
+          <div><b>📍 Hareket:</b> ${escapeHtml(w.movement||'Gövde önü')}</div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-sm btn-primary" href="${w.egoUrl||EGO_VIDEOS_URL}" target="_blank" rel="noopener noreferrer">
+          🎥 EGO Temel İletişim Videoları ↗
+        </a>
+        <button class="btn btn-sm" onclick="closeModal()">Kapat</button>
+      </div>
+    </div>`;
+
+  mountSignVideo('dictModalVideo',w,{height:260});
+}
+
+/* =========================================================================
+   QUIZ
+   ========================================================================= */
+function renderQuizView(container){
+  const lvl=AppState.selectedLevel||LEVELS[0];
+  if(!AppState.quizData||AppState.quizData.levelId!==lvl.id){
+    const shuffled=[...lvl.words].sort(()=>.5-Math.random());
+    const selectedQuestions=shuffled.slice(0,5);
+    AppState.quizData={
+      levelId:lvl.id,
+      questions:selectedQuestions.map(qWord=>{
+        const wrongPool=lvl.words.filter(w=>w.id!==qWord.id);
+        const wrongOptions=[...wrongPool].sort(()=>.5-Math.random()).slice(0,3);
+        const allOpts=[...wrongOptions,qWord].sort(()=>.5-Math.random());
+        return{target:qWord,options:allOpts,reverse:Math.random()<.4};
+      }),
+      currentIdx:0,errorsCount:0,isFinished:false,answered:false
+    };
+  }
+  const q=AppState.quizData;
+  if(q.isFinished){renderQuizResult(container,lvl);return}
+  const cur=q.questions[q.currentIdx];
+  container.innerHTML=`
+    <div style="max-width:600px;margin:0 auto;width:100%;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <button class="btn btn-sm" onclick="navTo('level_hub')">⬅ Vazgeç</button>
+        <div style="font-weight:800;font-size:.9rem;color:var(--primary);">Soru ${q.currentIdx+1} / 5</div>
+        <div style="font-size:.85rem;font-weight:700;color:#dc2626;">Hata: ${q.errorsCount}</div>
+      </div>
+      <div class="sticker-card text-center" style="margin-bottom:20px;">
+        <div style="font-size:5rem;margin:10px 0;">${cur.reverse?`<span class="font-display" style="font-size:3rem;">${cur.target.word}</span>`:cur.target.emoji}</div>
+        <h2 class="font-display" style="font-size:1.6rem;margin-bottom:6px;">${cur.reverse?'Bu kelimenin işareti hangisi?':'Bu işaret ne anlama geliyor?'}</h2>
+        <button class="btn btn-sm" onclick="audio.speak('${cur.target.word}')">🔊 İpucu Dinle</button>
+      </div>
+      <div class="quiz-options" id="quizOptions">
+        ${cur.options.map(o=>`
+          <button class="quiz-option-btn" data-id="${o.id}" onclick="handleQuizAnswer(event,'${o.id}','${cur.target.id}')">
+            ${cur.reverse?`<span style="font-size:2.4rem;">${o.emoji}</span>`:o.word}
+          </button>`).join('')}
+      </div>
+    </div>`;
+}
+function handleQuizAnswer(ev,selectedId,correctId){
+  const q=AppState.quizData;
+  if(q.answered)return;q.answered=true;
+  const isCorrect=selectedId===correctId;
+  document.querySelectorAll('.quiz-option-btn').forEach(b=>b.disabled=true);
+  const btn=ev.currentTarget;
+  if(isCorrect){audio.playSuccess();btn.classList.add('correct');trackWord(correctId,true)}
+  else{audio.playError();btn.classList.add('wrong');q.errorsCount++;trackWord(correctId,false)}
+  setTimeout(()=>{
+    if(q.currentIdx<4){q.currentIdx++;q.answered=false;renderMain()}
+    else{q.isFinished=true;finishQuiz()}
+  },1000);
+}
+function finishQuiz(){
+  const q=AppState.quizData;const lvl=AppState.selectedLevel||LEVELS[0];
+  let stars=0;
+  if(q.errorsCount===0)stars=3;else if(q.errorsCount===1)stars=2;else if(q.errorsCount<=3)stars=1;
+  const xp=10+(stars*10);const isPerfect=q.errorsCount===0;
+  updateProgress(p=>{
+    p.stars[lvl.id]=Math.max(p.stars[lvl.id]||0,stars);
+    p.xp+=xp;if(isPerfect)p.perfectQuizCount++;
+    const today=todayKey();
+    p.dailyXp[today]=(p.dailyXp[today]||0)+xp;
+  });
+  if(stars>0){launchConfetti();audio.playCheer()}
+  renderMain();
+}
+function renderQuizResult(container,lvl){
+  const q=AppState.quizData;
+  let stars=0;
+  if(q.errorsCount===0)stars=3;else if(q.errorsCount===1)stars=2;else if(q.errorsCount<=3)stars=1;
+  container.innerHTML=`
+    <div style="max-width:480px;margin:20px auto;width:100%;">
+      <div class="sticker-card text-center">
+        <div style="font-size:3.5rem;margin-bottom:8px;">${stars>=2?'🏆':stars===1?'⭐':'💪'}</div>
+        <h2 class="font-display" style="font-size:1.8rem;margin-bottom:6px;">${stars===3?'Kusursuz Başarı!':stars>=1?'Tebrikler!':'Tekrar Denemelisin'}</h2>
+        <div style="font-size:2rem;margin:12px 0;">${[1,2,3].map(st=>`<span style="color:${st<=stars?'#f59e0b':'#cbd5e1'};">★</span>`).join('')}</div>
+        <p style="font-size:.95rem;color:#475569;margin-bottom:20px;">Hata: <b>${q.errorsCount}</b> • Kazanılan: <b>+${10+stars*10} XP</b></p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="restartQuiz()">🔄 Tekrar Çöz</button>
+          <button class="btn btn-yellow" onclick="navTo('memory')">🧠 Hafıza Oyunu ➔</button>
+          <button class="btn" onclick="navTo('level_hub')">Seviye Merkezi</button>
+        </div>
+      </div>
+    </div>`;
+}
+function restartQuiz(){AppState.quizData=null;renderMain()}
+
+/* =========================================================================
+   HAFIZA
+   ========================================================================= */
+function renderMemoryGame(container){
+  const lvl=AppState.selectedLevel||LEVELS[0];
+  if(!AppState.memoryData||AppState.memoryData.levelId!==lvl.id){
+    const cards=[];
+    lvl.words.forEach(w=>{
+      cards.push({id:`emoji_${w.id}`,wordId:w.id,content:w.emoji,isEmoji:true});
+      cards.push({id:`text_${w.id}`,wordId:w.id,content:w.word,isEmoji:false});
+    });
+    cards.sort(()=>.5-Math.random());
+    AppState.memoryData={levelId:lvl.id,cards,flipped:[],matched:[],moves:0,isComplete:false,lock:false};
+  }
+  const m=AppState.memoryData;
+  container.innerHTML=`
+    <div style="max-width:680px;margin:0 auto;width:100%;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <button class="btn btn-sm" onclick="navTo('level_hub')">⬅ Geri Dön</button>
+        <div style="font-weight:800;font-size:.95rem;">Eşleşen: ${m.matched.length/2} / 6 • Hamle: ${m.moves}</div>
+        <button class="btn btn-sm btn-yellow" onclick="resetMemoryGame()">🔄 Yeniden Başlat</button>
+      </div>
+      ${m.isComplete?`
+        <div class="sticker-card text-center" style="margin-bottom:20px;">
+          <div style="font-size:3rem;">🎉</div>
+          <h2 class="font-display" style="font-size:1.8rem;margin:8px 0;">Harika Hafıza!</h2>
+          <p style="font-size:.95rem;color:#475569;margin-bottom:16px;">Tüm çiftleri <b>${m.moves}</b> hamlede buldun ve <b>+20 XP</b> kazandın!</p>
+          <button class="btn btn-primary btn-lg" onclick="navTo('level_hub')">Seviye Merkezine Dön</button>
+        </div>`:`
+        <div class="memory-grid">
+          ${m.cards.map((c,idx)=>{
+            const isFlipped=m.flipped.includes(idx)||m.matched.includes(c.wordId);
+            const isMatched=m.matched.includes(c.wordId);
+            return `<div class="memory-card ${!isFlipped?'hidden-card':''} ${isMatched?'matched':''}" onclick="handleMemoryClick(${idx})">
+              ${isFlipped?`<span style="${c.isEmoji?'font-size:2.2rem;':'font-size:.95rem;'}">${c.content}</span>`:'❓'}
+            </div>`;
+          }).join('')}
+        </div>`}
+    </div>`;
+}
+function handleMemoryClick(idx){
+  const m=AppState.memoryData;
+  if(m.lock)return;if(m.flipped.length>=2)return;
+  if(m.flipped.includes(idx))return;
+  if(m.matched.includes(m.cards[idx].wordId))return;
+  audio.playTap();m.flipped.push(idx);renderMain();
+  if(m.flipped.length===2){
+    m.moves++;
+    const [a,b]=m.flipped;const c1=m.cards[a],c2=m.cards[b];
+    if(c1.wordId===c2.wordId){
+      audio.playSuccess();m.matched.push(c1.wordId);m.flipped=[];
+      if(m.matched.length===6){
+        m.isComplete=true;launchConfetti();audio.playCheer();
+        updateProgress(p=>{
+          p.xp+=20;p.memCompletedCount++;
+          const today=todayKey();
+          p.dailyXp[today]=(p.dailyXp[today]||0)+20;
+        });
+      }
+      renderMain();
+    }else{
+      audio.playError();m.lock=true;
+      setTimeout(()=>{m.flipped=[];m.lock=false;renderMain()},900);
+    }
+  }
+}
+function resetMemoryGame(){AppState.memoryData=null;renderMain()}
+
+/* =========================================================================
+   ALFABE
+   ========================================================================= */
+function renderAlphabetView(container){
+  container.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:8px;">
+      <button class="btn btn-sm" onclick="navTo('home')">⬅ Haritaya Dön</button>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-sm btn-yellow" onclick="navTo('dictionary')">📚 TİD Sözlük</button>
+        <a class="btn btn-sm btn-primary" href="${EGO_ALPHABET_URL}" target="_blank" rel="noopener noreferrer">🎥 EGO Alfabe Videoları ↗</a>
+      </div>
+    </div>
+    <div class="sticker-card" style="margin-bottom:24px;">
+      <h2 class="font-display" style="font-size:1.8rem;margin-bottom:6px;">🔤 TİD Parmak Alfabesi</h2>
+      <p style="font-size:.9rem;color:#475569;margin-bottom:14px;">Özel isimler ve kelimeleri hecelemek için TİD parmak harflerini kullanın.</p>
+      <div style="display:flex;gap:8px;margin-bottom:16px;">
+        <input type="text" id="spellerInput" class="form-control" placeholder="Bir kelime yaz (Örn: CAN)" oninput="handleSpellerInput(this.value)">
+      </div>
+      <div id="spellerOutput" style="display:flex;gap:8px;flex-wrap:wrap;min-height:50px;background:#f8fafc;padding:12px;border-radius:12px;border:2px dashed #cbd5e1;align-items:center;">
+        <span style="font-size:.85rem;color:#94a3b8;">Yukarıya harf yazdığınızda burada işaretleri dizilir.</span>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;">
+      ${TID_ALPHABET.map(it=>`
+        <div class="sticker-card text-center" style="padding:12px;cursor:pointer;" onclick="audio.speak('${it.letter}')" title="${it.desc}">
+          <div class="font-display" style="font-size:2.2rem;font-weight:800;color:var(--primary);">${it.letter}</div>
+          <div style="font-size:.72rem;color:#64748b;line-height:1.2;margin-top:4px;">${it.desc}</div>
+        </div>`).join('')}
+    </div>`;
+}
+function handleSpellerInput(val){
+  const out=document.getElementById('spellerOutput');if(!out)return;
+  const clean=val.toLocaleUpperCase('tr-TR').replace(/[^A-ZÇĞİÖŞÜ]/g,'');
+  if(!clean){out.innerHTML=`<span style="font-size:.85rem;color:#94a3b8;">Yukarıya harf yazdığınızda burada işaretleri dizilir.</span>`;return}
+  out.innerHTML=clean.split('').map(ch=>{
+    const f=TID_ALPHABET.find(a=>a.letter===ch);
+    return `<div style="background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px 12px;text-align:center;box-shadow:var(--shadow-sm);">
+      <div style="font-size:1.5rem;font-weight:800;color:var(--primary);" class="font-display">${ch}</div>
+      <div style="font-size:.65rem;color:#64748b;max-width:90px;">${f?f.desc.slice(0,30)+'...':''}</div>
+    </div>`;
+  }).join('');
+}
+
+/* =========================================================================
+   ROZETLER
+   ========================================================================= */
+function renderBadgesView(container){
+  const p=getActiveProgress();
+  const totalStars=Object.values(p.stars||{}).reduce((a,b)=>a+b,0);
+  container.innerHTML=`
+    <div style="margin-bottom:20px;"><button class="btn btn-sm" onclick="navTo('home')">⬅ Haritaya Dön</button></div>
+    <div class="sticker-card" style="margin-bottom:24px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h2 class="font-display" style="font-size:1.8rem;">🏆 Başarılar & Rozetler</h2>
+          <p style="font-size:.9rem;color:#475569;">Öğrenme yolculuğunda kazandığın ödüller.</p>
+        </div>
+        <button class="btn btn-sm btn-red" onclick="confirmResetProgress()">⚠️ İlerlemeyi Sıfırla</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px;text-align:center;">
+        <div class="sticker-card" style="padding:12px;">
+          <div style="font-size:.8rem;color:#64748b;">Toplam Yıldız</div>
+          <div style="font-size:1.6rem;font-weight:800;color:#d97706;">⭐ ${totalStars}</div>
+        </div>
+        <div class="sticker-card" style="padding:12px;">
+          <div style="font-size:.8rem;color:#64748b;">Tecrübe Puanı</div>
+          <div style="font-size:1.6rem;font-weight:800;color:var(--primary);">⚡ ${p.xp} XP</div>
+        </div>
+        <div class="sticker-card" style="padding:12px;">
+          <div style="font-size:.8rem;color:#64748b;">Günlük Seri</div>
+          <div style="font-size:1.6rem;font-weight:800;color:#ea580c;">🔥 ${p.streak} Gün</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;">
+      ${BADGES.map(b=>{
+        const un=(p.unlockedBadges||[]).includes(b.id);
+        return `<div class="sticker-card" style="${un?'background:#fff;':'background:#f1f5f9;opacity:.6;'}">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <h3 class="font-display" style="font-size:1.2rem;">${b.name}</h3>
+            <span style="font-size:1.4rem;">${un?'🎖️':'🔒'}</span>
+          </div>
+          <p style="font-size:.85rem;color:#475569;margin-bottom:10px;">${b.desc}</p>
+          <div style="font-size:.75rem;font-weight:700;color:${un?'#15803d':'#94a3b8'};">${un?'✓ Kazanıldı':'Henüz tamamlanmadı'}</div>
+        </div>`;
+      }).join('')}
+    </div>`;
+}
+function confirmResetProgress(){
+  if(confirm('Tüm yıldızları, puanları ve rozetleri sıfırlamak istediğinize emin misiniz?')){
+    audio.playTap();
+    const p=getActiveProgress();
+    p.xp=0;p.stars={};p.streak=1;p.memCompletedCount=0;p.perfectQuizCount=0;
+    p.unlockedBadges=[];p.dailyXp={};p.weak={};
+    saveAccount();renderMain();
+  }
+}
+
+/* =========================================================================
+   TEKRAR
+   ========================================================================= */
+function renderWeakView(container){
+  const list=weakList(getActiveProgress());
+  container.innerHTML=`
+    <div style="margin-bottom:20px;"><button class="btn btn-sm" onclick="navTo('kids_map')">⬅ Haritaya Dön</button></div>
+    <div class="sticker-card" style="margin-bottom:24px;">
+      <h2 class="font-display" style="font-size:1.8rem;margin-bottom:6px;">🔁 Tekrar Et</h2>
+      <p style="font-size:.9rem;color:#475569;">Quizde yanlış yaptığın işaretler burada toplanır. Quizde doğru bildikçe listeden çıkar.</p>
+    </div>
+    ${list.length?`<div class="card-grid">${list.map(({w,n})=>`
+      <div class="sticker-card" style="text-align:center;">
+        <div style="font-size:3.5rem;">${w.emoji}</div>
+        <h3 class="font-display" style="font-size:1.3rem;">${w.word}</h3>
+        <p style="font-size:.82rem;color:#334155;line-height:1.5;margin:8px 0;">${w.desc}</p>
+        <div style="font-size:.75rem;color:#64748b;margin-bottom:8px;">🖐️ ${w.handShape} • ❌ ${n} hata</div>
+        <div style="display:flex;gap:6px;justify-content:center;">
+          <button class="btn btn-sm" onclick="audio.speak('${w.word}')">🔊 Dinle</button>
+          <button class="btn btn-sm btn-primary" onclick="openDictDetailModal('${w.id}')">🎬 Medya</button>
+        </div>
+      </div>`).join('')}</div>`:`
+      <div class="sticker-card" style="text-align:center;">
+        <div style="font-size:3rem;">🌟</div>
+        <h3 class="font-display" style="font-size:1.3rem;">Harika! Şu an zorlandığın işaret yok.</h3>
+      </div>`}`;
+}
+
+/* =========================================================================
+   PROFİL
+   ========================================================================= */
+function renderProfileView(container){
+  const acc=AppState.account;
+  if(!acc){navTo('auth');return}
+  const isAdult=AppState.isAuthenticated&&!AppState.isGuestKid;
+  const returnTarget=isAdult?'adult_dashboard':'kids_map';
+  container.innerHTML=`
+    <div style="max-width:720px;margin:0 auto;width:100%;">
+      <div style="margin-bottom:20px;"><button class="btn btn-sm" onclick="navTo('${returnTarget}')">⬅ ${isAdult?'Ebeveyn Portalı':'Harita'}'na Dön</button></div>
+      <div class="sticker-card sticker-card-lg text-center" style="margin-bottom:20px;">
+        <div style="font-size:4rem;margin-bottom:8px;" id="profileAvatarDisplay">${acc.avatar||'👨‍🏫'}</div>
+        <h1 class="font-display" style="font-size:1.8rem;margin-bottom:4px;">${escapeHtml(acc.name||acc.username)}</h1>
+        <div style="font-size:.85rem;color:#64748b;margin-bottom:4px;">@${escapeHtml(acc.username)}</div>
+        <div style="font-size:.8rem;color:#64748b;margin-bottom:12px;">📧 ${escapeHtml(acc.email||'—')}</div>
+        <div style="display:inline-flex;gap:6px;background:${isAdult?'#e0e7ff':'#fef3c7'};padding:4px 12px;border-radius:999px;font-size:.75rem;font-weight:800;color:${isAdult?'#3730a3':'#92400e'};">
+          ${isAdult?'👩‍🏫 Yetişkin Hesabı':'🧒 Çocuk Modu'}
+        </div>
+      </div>
+      <div class="sticker-card" style="margin-bottom:20px;">
+        <h2 class="font-display" style="font-size:1.4rem;margin-bottom:14px;">👤 Hesap Bilgilerini Düzenle</h2>
+        <div id="profileError" style="display:none;" class="error-box"></div>
+        <div id="profileSuccess" style="display:none;" class="success-box"></div>
+        <form onsubmit="handleProfileUpdate(event)">
+          <div class="form-group"><label>Ad Soyad:</label><input type="text" id="profName" class="form-control" value="${escapeHtml(acc.name||'')}" required></div>
+          <div class="form-group"><label>Kullanıcı Adı:</label><input type="text" id="profUsername" class="form-control" value="${escapeHtml(acc.username)}" required></div>
+          <div class="form-group"><label>E-posta:</label><input type="email" id="profEmail" class="form-control" value="${escapeHtml(acc.email||'')}"></div>
+          <hr style="border:none;border-top:2px dashed #cbd5e1;margin:18px 0;">
+          <h3 class="font-display" style="font-size:1.1rem;margin-bottom:10px;">🔒 Şifre Değiştir (opsiyonel)</h3>
+          <div class="form-group"><label>Mevcut Şifre:</label><input type="password" id="profOldPass" class="form-control" placeholder="Değiştirmek istemiyorsanız boş bırakın"></div>
+          <div class="form-group"><label>Yeni Şifre:</label><input type="password" id="profNewPass" class="form-control" placeholder="En az 4 karakter"></div>
+          <div class="form-group"><label>Yeni Şifre (Tekrar):</label><input type="password" id="profNewPass2" class="form-control" placeholder="Yeni şifreyi tekrarlayın"></div>
+          <hr style="border:none;border-top:2px dashed #cbd5e1;margin:18px 0;">
+          <h3 class="font-display" style="font-size:1.1rem;margin-bottom:10px;">🎨 Avatar Seç</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;" id="adultAvatarPicker">
+            ${ADULT_AVATARS.map(av=>`
+              <button type="button" class="btn btn-sm" style="font-size:1.4rem;padding:6px 10px;${av===(acc.avatar||'👨‍🏫')?'background:#eff6ff;border-color:var(--primary);':''}" onclick="selectAdultAvatar(this,'${av}')">${av}</button>
+            `).join('')}
+          </div>
+          <input type="hidden" id="profAvatarVal" value="${acc.avatar||'👨‍🏫'}">
+          <div style="display:flex;gap:10px;margin-top:22px;">
+            <button type="submit" class="btn btn-primary btn-lg" style="flex:1;">💾 Değişiklikleri Kaydet</button>
+            <button type="button" class="btn" onclick="navTo('${returnTarget}')">İptal</button>
+          </div>
+        </form>
+      </div>
+      <div class="sticker-card" style="background:#fef2f2;border-color:#dc2626;">
+        <h2 class="font-display" style="font-size:1.2rem;margin-bottom:10px;color:#991b1b;">⚠️ Tehlikeli İşlemler</h2>
+        <p style="font-size:.85rem;color:#7f1d1d;margin-bottom:14px;">Bu işlemler geri alınamaz. Dikkatli olun.</p>
+        <button class="btn btn-red" onclick="openDeleteAccountModal()">🗑️ Hesabı Kalıcı Olarak Sil</button>
+      </div>
+    </div>`;
+}
+function selectAdultAvatar(btn,av){
+  audio.playTap();
+  document.querySelectorAll('#adultAvatarPicker button').forEach(b=>{b.style.background='#fff';b.style.borderColor='var(--ink)'});
+  btn.style.background='#eff6ff';btn.style.borderColor='var(--primary)';
+  document.getElementById('profAvatarVal').value=av;
+  const d=document.getElementById('profileAvatarDisplay');if(d)d.innerText=av;
+}
+async function handleProfileUpdate(e){
+  e.preventDefault();
+  const err=document.getElementById('profileError'),ok=document.getElementById('profileSuccess');
+  err.style.display='none';ok.style.display='none';
+  const acc=AppState.account;
+  const newName=document.getElementById('profName').value.trim();
+  const newUser=document.getElementById('profUsername').value.trim();
+  const newMail=document.getElementById('profEmail').value.trim();
+  const oldP=document.getElementById('profOldPass').value;
+  const newP=document.getElementById('profNewPass').value;
+  const newP2=document.getElementById('profNewPass2').value;
+  const newAv=document.getElementById('profAvatarVal').value;
+  const fail=m=>{audio.playError();err.style.display='block';err.innerText=m};
+  if(!newName||!newUser)return fail('Ad ve kullanıcı adı boş bırakılamaz.');
+  if(newUser.length<3)return fail('Kullanıcı adı en az 3 karakter olmalı.');
+  const all=getDatabaseAccounts();
+  if(all.find(a=>a.id!==acc.id&&a.username.toLowerCase()===newUser.toLowerCase()))return fail('Bu kullanıcı adı başka bir hesap tarafından kullanılıyor!');
+  if(newP||newP2||oldP){
+    if(!oldP)return fail('Şifre değiştirmek için mevcut şifrenizi girin.');
+    if(!(await checkPw(acc.password,oldP)))return fail('Mevcut şifre hatalı!');
+    if(newP.length<4)return fail('Yeni şifre en az 4 karakter olmalı.');
+    if(newP!==newP2)return fail('Yeni şifreler birbiriyle uyuşmuyor!');
+    acc.password=await makePw(newP);
+  }
+  acc.name=newName;acc.username=newUser;
+  acc.email=newMail||(newUser.toLowerCase()+'@isaretmacerasi.com');
+  acc.avatar=newAv;
+  saveAccount();audio.playSuccess();
+  ok.style.display='block';ok.innerText='✓ Profil başarıyla güncellendi!';
+  launchConfetti();
+  document.getElementById('profOldPass').value='';
+  document.getElementById('profNewPass').value='';
+  document.getElementById('profNewPass2').value='';
+  renderHeader();
+  setTimeout(()=>{if(AppState.currentView==='profile')renderProfileView(document.getElementById('appContainer'))},900);
+}
+function openDeleteAccountModal(){
+  audio.playTap();
+  const m=document.getElementById('modalContainer');
+  m.style.display='flex';m.className='modal-overlay';
+  m.innerHTML=`
+    <div class="modal-box text-center">
+      <div style="font-size:3rem;margin-bottom:8px;">⚠️</div>
+      <h3 class="font-display" style="font-size:1.4rem;margin-bottom:8px;color:#991b1b;">Hesabı Kalıcı Olarak Sil</h3>
+      <p style="font-size:.9rem;color:#475569;margin-bottom:14px;"><b>${escapeHtml(AppState.account.name||AppState.account.username)}</b> hesabı ve tüm çocuk profilleri kalıcı olarak silinecek.</p>
+      <p style="font-size:.85rem;color:#991b1b;margin-bottom:14px;font-weight:700;">Onaylamak için aşağıya <code>SİL</code> yazın:</p>
+      <input type="text" id="deleteConfirmInput" class="form-control" placeholder="SİL" style="text-align:center;font-weight:800;">
+      <div id="deleteErr" style="display:none;margin-top:10px;" class="error-box"></div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:16px;">
+        <button class="btn btn-red" onclick="confirmDeleteAccount()">Evet, Hesabı Sil</button>
+        <button class="btn" onclick="closeModal()">İptal</button>
+      </div>
+    </div>`;
+}
+function confirmDeleteAccount(){
+  const inp=document.getElementById('deleteConfirmInput');
+  const err=document.getElementById('deleteErr');
+  const val=(inp?.value||'').trim().toLocaleUpperCase('tr-TR');
+  if(val!=='SİL'&&val!=='SIL'){
+    audio.playError();
+    if(err){err.style.display='block';err.innerText='Onay için "SİL" yazmalısınız.'}
+    return;
+  }
+  try{
+    const all=getDatabaseAccounts();
+    const filtered=all.filter(a=>a.id!==AppState.account.id);
+    if(filtered.length===0)localStorage.removeItem(DB_KEY);
+    else localStorage.setItem(DB_KEY,JSON.stringify(filtered));
+    localStorage.removeItem(CURRENT_USER_KEY);
+  }catch(e){}
+  closeModal();audio.playError();
+  alert('Hesabınız silindi. Yeniden başlatılıyor.');
+  location.reload();
+}
+
+/* =========================================================================
+   EBEVEYN PORTAL
+   ========================================================================= */
+function renderAdultDashboard(container){
+  const acc=AppState.account;
+  const activeChild=AppState.activeChild||acc.children[0];
+  container.innerHTML=`
+    <div style="max-width:1200px;margin:0 auto;width:100%;">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;">
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <h1 style="font-size:clamp(1.6rem,3vw,2.1rem);margin:0;">Hoş geldiniz, <span style="font-weight:400;">${escapeHtml(acc.name||acc.username)}</span></h1>
+          <p style="color:#4A5B6D;font-size:15px;margin:0;">Çocuklarınızın ilerlemesini izleyin; eklediğiniz görsel ve videolar tüm kullanıcılar için kalıcıdır.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="setAdultTab('materials')">📤 Görsel & Video Yükle</button>
+          <button class="btn" onclick="switchToChildMode('${activeChild?.id}')">🧒 ${escapeHtml(activeChild?.name||'Çocuk')} Moduna Geç</button>
+        </div>
+      </div>
+
+      <nav class="adult-nav" aria-label="Portal bölümleri">
+        <button class="adult-tab ${AppState.adultTab==='my_lessons'?'active':''}" onclick="setAdultTab('my_lessons')">Dersler ve seviyeler</button>
+        <button class="adult-tab ${AppState.adultTab==='hand_motion'?'active':''}" onclick="setAdultTab('hand_motion')">İşaret videoları & İnceleme</button>
+        <button class="adult-tab ${AppState.adultTab==='materials'?'active':''}" onclick="setAdultTab('materials')">Görsel & Video Ekle (Kalıcı)</button>
+        <button class="adult-tab ${AppState.adultTab==='children'?'active':''}" onclick="setAdultTab('children')">Çocuklarım (${acc.children.length})</button>
+        <button class="adult-tab ${AppState.adultTab==='analytics'?'active':''}" onclick="setAdultTab('analytics')">İlerleme</button>
+        <button class="adult-tab" onclick="navTo('dictionary')">TİD Sözlük</button>
+        <button class="adult-tab" onclick="navTo('about')">TİD rehberi</button>
+        <button class="adult-tab" onclick="navTo('profile')">Profilim</button>
+      </nav>
+
+      <div id="adultTabContent"></div>
+    </div>`;
+  renderAdultTabContent();
+}
+function setAdultTab(tab){
+  audio.playTap();AppState.adultTab=tab;
+  renderAdultDashboard(document.getElementById('appContainer'));
+}
+function renderAdultTabContent(){
+  const t=document.getElementById('adultTabContent');if(!t)return;
+  if(AppState.adultTab==='my_lessons')renderAdultLessons(t);
+  else if(AppState.adultTab==='hand_motion')renderAdultHandMotion(t);
+  else if(AppState.adultTab==='children')renderAdultChildren(t);
+  else if(AppState.adultTab==='analytics')renderAdultAnalytics(t);
+  else if(AppState.adultTab==='materials')renderAdultMaterials(t);
+}
+
+function renderAdultLessons(target){
+  const p=getActiveProgress();
+  const childName=AppState.activeChild?.name||'Öğrenci';
+  target.innerHTML=`
+    <div class="adult-layout">
+      <main>
+        <section class="sticker-card">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;">
+            <h2 style="font-size:1.25rem;margin:0;">Seviyeler</h2>
+            <span style="color:#4A5B6D;font-size:14px;">${escapeHtml(childName)}'ın ilerlemesi</span>
+          </div>
+          ${LEVELS.map(lvl=>{
+            const stars=p.stars[lvl.id]||0;
+            const isLocked=lvl.id!==1&&(p.stars[lvl.id-1]||0)<1;
+            const pct=Math.round(stars/3*100);
+            return `
+              <div class="adult-level-row">
+                <span class="an">${lvl.id}</span>
+                <div style="flex:1 1 220px;min-width:180px;">
+                  <h3 style="font-size:1rem;margin:0;">${lvl.icon} ${lvl.name}</h3>
+                  <div style="color:#4A5B6D;font-size:13px;">${lvl.difficulty}, ${lvl.words.length} işaret</div>
+                </div>
+                <div style="flex:0 0 190px;">
+                  <div style="color:#4A5B6D;font-size:13px;margin-bottom:6px;">${isLocked?'Kilitli':`${stars} / 3 yıldız`}</div>
+                  <div class="ab"><i style="width:${isLocked?0:pct}%"></i></div>
+                </div>
+                ${isLocked
+                  ?`<button class="al" disabled>Kilitli</button>`
+                  :`<button class="al" onclick="openLevelHub(${lvl.id})">Dersi aç</button>`}
+              </div>`;
+          }).join('')}
+        </section>
+      </main>
+
+      <aside>
+        <section class="sticker-card">
+          <h2 style="font-size:1.15rem;margin:0 0 8px;">Çocuklarım</h2>
+          ${AppState.account.children.map(c=>{
+            const stars=Object.values(c.progress.stars||{}).reduce((a,b)=>a+b,0);
+            return `
+              <div class="adult-child-row">
+                <span class="adult-av" style="background:#E3EFEF;color:#0F5E63;">${c.avatar||'🧒'}</span>
+                <div style="flex:1;">
+                  <div style="font-weight:600;">${escapeHtml(c.name)}</div>
+                  <div style="color:#4A5B6D;font-size:13px;">${c.age} yaş</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-weight:600;">${stars} / 18</div>
+                  <div style="color:#4A5B6D;font-size:13px;">yıldız</div>
+                </div>
+              </div>`;
+          }).join('')}
+        </section>
+
+        <section class="sticker-card" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start;">
+          <h2 style="font-size:1.15rem;margin:0;">🎥 Kalıcı Görsel & Video Ekle</h2>
+          <p style="color:#4A5B6D;font-size:14px;line-height:1.5;margin:0;">
+            Eklediğiniz MP4 videolar, fotoğraflar ve YouTube bağlantıları kalıcı olarak saklanır ve giriş yapan tüm kullanıcılarda görünür.
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="al" onclick="setAdultTab('materials')">Medya ekle</button>
+            <a class="al" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit;" href="${EGO_VIDEOS_URL}" target="_blank" rel="noopener noreferrer">EGO Videoları ↗</a>
+          </div>
+        </section>
+      </aside>
+    </div>`;
+}
+
+function renderAdultHandMotion(target){
+  const fullList=getFullDictionary();
+  const sign=AppState.currentSign||fullList[0];
+  target.innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 340px;gap:20px;" class="adult-layout">
+      <div>
+        <div class="sticker-card" style="padding:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span style="font-size:1.6rem;margin-right:6px;">${sign.emoji}</span>
+              <b class="font-display" style="font-size:1.4rem;">"${escapeHtml(sign.word)}" İşaret Medyası</b>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <button class="btn btn-sm" onclick="audio.speak('${escapeHtml(sign.word)}')">🔊 Seslendir</button>
+              <a class="btn btn-sm btn-primary" href="${EGO_VIDEOS_URL}" target="_blank" rel="noopener noreferrer">🎥 EGO Temel İletişim Videoları ↗</a>
+            </div>
+          </div>
+
+          <div id="adultSignVideoContainer"></div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid #e2e8f0;flex-wrap:wrap;gap:8px;">
+            <span style="font-size:.8rem;color:#64748b;">Video Oynatma Hızı (Yüklü MP4 için):</span>
+            <div style="display:flex;gap:6px;">
+              ${[0.5,0.75,1,1.25].map(sp=>`
+                <button class="btn btn-sm ${AppState.motionSpeed===sp?'btn-primary':''}" onclick="setVideoPlaybackRate(${sp})">${sp}x</button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="sticker-card" style="margin-top:18px;">
+          <h3 class="font-display" style="font-size:1.2rem;margin-bottom:8px;">📖 Fiziksel Tarif & İpuçları</h3>
+          <p style="font-size:.95rem;line-height:1.6;margin-bottom:12px;color:#1e293b;">${escapeHtml(sign.desc)}</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:.85rem;background:#f8fafc;padding:12px;border-radius:12px;border:1px solid #cbd5e1;">
+            <div><b>🖐️ El Biçimi:</b> ${escapeHtml(sign.handShape||'B Eli')}</div>
+            <div><b>📍 Hareket Yönü:</b> ${escapeHtml(sign.movement||'Gövde önünden öne')}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sticker-card" style="max-height:640px;overflow-y:auto;">
+        <h3 class="font-display" style="font-size:1.1rem;margin-bottom:12px;">Tüm İşaretler (${fullList.length})</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${fullList.map(w=>`
+            <div onclick="selectMotionWord('${w.id}')" style="display:flex;align-items:center;justify-content:space-between;padding:10px;border-radius:12px;border:2px solid ${w.id===sign.id?'#0F5E63':'#e2e8f0'};background:${w.id===sign.id?'#E3EFEF':'#fff'};cursor:pointer;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="font-size:1.4rem;">${w.emoji}</span>
+                <div>
+                  <div style="font-weight:700;font-size:.9rem;">${escapeHtml(w.word)}</div>
+                  <div style="font-size:.7rem;color:#64748b;">${escapeHtml(w.category)}</div>
+                </div>
+              </div>
+              <span style="font-size:.75rem;color:#64748b;">İzle ➔</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>`;
+
+  mountSignVideo('adultSignVideoContainer',sign,{height:320});
+}
+
+function selectMotionWord(wordId){
+  audio.playTap();
+  const found=getFullDictionary().find(w=>w.id===wordId);
+  if(found){AppState.currentSign=found;renderAdultTabContent();audio.speak(found.word)}
+}
+
+function setVideoPlaybackRate(rate){
+  audio.playTap();
+  AppState.motionSpeed=rate;
+  const vid=document.querySelector('#adultSignVideoContainer video');
+  if(vid)vid.playbackRate=rate;
+  renderAdultTabContent();
+}
+
+function renderAdultChildren(target){
+  target.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+      <div>
+        <h2 class="font-display" style="font-size:1.4rem;margin:0;">👶 Kayıtlı Çocuk Hesapları</h2>
+        <p style="font-size:.85rem;color:#475569;margin:0;">Her çocuğun kendi seviyesi ve yıldızları ayrı takip edilir; yüklenen görsel ve videolar ortaktır.</p>
+      </div>
+      <button class="btn btn-green" onclick="openAddChildModal()">➕ Yeni Çocuk Ekle</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;">
+      ${AppState.account.children.map(c=>{
+        const stars=Object.values(c.progress.stars||{}).reduce((a,b)=>a+b,0);
+        const isActive=AppState.account.activeChildId===c.id;
+        return `
+          <div class="sticker-card" style="${isActive?'border-color:#0F5E63;background:#EAF4F4;':''}">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="font-size:2rem;width:48px;height:48px;background:#fff;border:2px solid var(--ink);border-radius:14px;display:flex;align-items:center;justify-content:center;">${c.avatar}</div>
+                <div>
+                  <h3 class="font-display" style="font-size:1.15rem;line-height:1;margin:0;">${escapeHtml(c.name)}</h3>
+                  <div style="font-size:.8rem;color:#64748b;">${c.age} yaşında ${isActive?'• <b>Aktif</b>':''}</div>
+                </div>
+              </div>
+              <button class="btn btn-sm btn-red" onclick="openDeleteChildModal('${c.id}')" title="Sil">🗑️</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center;background:#fff;padding:10px;border-radius:12px;border:1px solid #cbd5e1;margin-top:12px;">
+              <div><div style="font-size:.7rem;color:#64748b;">Yıldız</div><div style="font-weight:800;color:#d97706;">⭐ ${stars}</div></div>
+              <div><div style="font-size:.7rem;color:#64748b;">Puan</div><div style="font-weight:800;color:var(--primary);">⚡ ${c.progress.xp}</div></div>
+              <div><div style="font-size:.7rem;color:#64748b;">Seri</div><div style="font-weight:800;color:#ea580c;">🔥 ${c.progress.streak}g</div></div>
+            </div>
+            <button class="btn btn-yellow" style="width:100%;margin-top:10px;" onclick="switchToChildMode('${c.id}')">🎮 ${escapeHtml(c.name)} Olarak Oyna ➔</button>
+          </div>`;
+      }).join('')}
+    </div>`;
+}
+function switchToChildMode(childId){
+  audio.playTap();
+  if(!AppState.account?.children?.length)return;
+  AppState.account.activeChildId=childId;
+  AppState.activeChild=AppState.account.children.find(c=>c.id===childId)||AppState.account.children[0];
+  saveAccount();
+  AppState.isAuthenticated=false;AppState.isGuestKid=true;
+  navTo('kids_map');
+}
+
+function renderAdultAnalyticsBase(target){
+  const activeChild=AppState.activeChild||AppState.account.children[0];
+  const p=activeChild?.progress||getActiveProgress();
+  const days=[];
+  for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d.toISOString().slice(0,10))}
+  const dx=p.dailyXp||{};
+  const maxVal=Math.max(10,...days.map(d=>dx[d]||0));
+  target.innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;" class="adult-layout">
+      <div class="sticker-card">
+        <h3 class="font-display" style="font-size:1.2rem;margin-bottom:6px;">📈 ${escapeHtml(activeChild?.name||'Kullanıcı')} - 7 Günlük XP</h3>
+        <p style="font-size:.8rem;color:#64748b;margin-bottom:14px;">Her gün kazanılan toplam pratik puanı</p>
+        <div class="chart-container">
+          ${days.map(d=>{
+            const val=dx[d]||0;const h=Math.round(val/maxVal*110);
+            const label=d.slice(8,10)+'/'+d.slice(5,7);
+            return `<div class="chart-col">
+              <span style="font-size:.65rem;font-weight:700;">${val>0?val:''}</span>
+              <div class="chart-bar" style="height:${Math.max(6,h)}px;" title="${d}: ${val} XP"></div>
+              <span class="chart-label">${label}</span>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+      <div class="sticker-card">
+        <h3 class="font-display" style="font-size:1.2rem;margin-bottom:12px;">🏆 Kazanılan Rozetler</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          ${BADGES.map(b=>{
+            const un=(p.unlockedBadges||[]).includes(b.id);
+            return `<div style="border:1px solid ${un?'#0F5E63':'#cbd5e1'};background:${un?'#EAF4F4':'#f8fafc'};border-radius:10px;padding:10px;">
+              <div style="font-weight:600;font-size:.9rem;">${b.name}</div>
+              <div style="font-size:.75rem;color:#64748b;">${b.desc}</div>
+              <div style="font-size:.7rem;font-weight:700;color:${un?'#0F5E63':'#94a3b8'};margin-top:4px;">${un?'✓ Açıldı':'🔒 Kilitli'}</div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>`;
+}
+function renderAdultAnalytics(target){
+  renderAdultAnalyticsBase(target);
+  const c=AppState.activeChild||AppState.account.children[0];
+  const p=c?.progress||getActiveProgress();
+  const goal=p.dailyGoal||30;
+  const weak=weakList(p);
+  target.insertAdjacentHTML('beforeend',`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;" class="adult-layout">
+      <div class="sticker-card">
+        <h3 class="font-display" style="font-size:1.2rem;margin-bottom:6px;">🎯 Günlük Hedef</h3>
+        <p style="font-size:.8rem;color:#64748b;margin-bottom:12px;">${escapeHtml(c?.name||'Kullanıcı')} için günlük XP hedefi</p>
+        <select class="form-control" onchange="setDailyGoal(this.value)">
+          ${[20,30,50,80].map(v=>`<option value="${v}" ${v===goal?'selected':''}>${v} XP</option>`).join('')}
+        </select>
+      </div>
+      <div class="sticker-card">
+        <h3 class="font-display" style="font-size:1.2rem;margin-bottom:6px;">🔁 Zorlandığı İşaretler</h3>
+        <p style="font-size:.8rem;color:#64748b;margin-bottom:12px;">Quizde en çok yanlış yapılanlar</p>
+        ${weak.length?`<div style="display:flex;flex-wrap:wrap;gap:8px;">${weak.map(({w,n})=>
+          `<span class="stat-chip">${w.emoji} ${w.word} <b style="color:var(--red);">×${n}</b></span>`).join('')}</div>`
+          :`<p style="font-size:.85rem;color:#15803d;font-weight:700;">Henüz zorlanılan işaret yok 🌟</p>`}
+      </div>
+    </div>`);
+}
+function setDailyGoal(v){
+  const c=AppState.activeChild||AppState.account.children[0];
+  if(!c)return;
+  audio.playTap();c.progress.dailyGoal=parseInt(v,10)||30;saveAccount();
+  renderAdultTabContent();
+}
+
+/* =========================================================================
+   DERSLER
+   ========================================================================= */
+const LESSON_INFO={
+  1:{goal:'Selamlaşma ve nezaket işaretleriyle ilk iletişimi kur.',parent:'Her sabah aynı rutinle "Günaydın" işaretini birlikte yapın; düzenli tekrar kalıcılığı artırır.'},
+  2:{goal:'Sayıları parmaklarınla göster ve say.',parent:'Merdiven çıkarken veya sofra kurarken sayıları işaretle birlikte sayın.'},
+  3:{goal:'Aile üyelerini işaretle anlatmayı öğren.',parent:'Aile fotoğrafı üzerinde kişileri işaretle göstererek tanıtın.'},
+  4:{goal:'Renkleri tanı ve eşyalarla eşleştir.',parent:'Boya kalemlerini ya da oyuncakları renk işaretiyle birlikte adlandırın.'},
+  5:{goal:'Sevdiğin hayvanları işaretle anlat.',parent:'Resimli kitap veya hayvan kartlarıyla işaretleri oyunlaştırın.'},
+  6:{goal:'Duyguları işaret ve yüz ifadesiyle anlat.',parent:'Ayna karşısında birlikte deneyin: yüz ifadesi (mimik) işaret dilinin parçasıdır.'}
+};
+
+function startLesson(){audio.playTap();AppState.lessonStep=0;navTo('lesson')}
+function lessonGo(d){
+  audio.playTap();
+  const lvl=AppState.selectedLevel,n=lvl.words.length;
+  AppState.lessonStep=Math.max(0,Math.min(n+1,(AppState.lessonStep||0)+d));
+  if(AppState.lessonStep===n+1){
+    const first=!(getActiveProgress().lessonDone||{})[lvl.id];
+    updateProgress(p=>{
+      p.lessonDone=p.lessonDone||{};
+      if(!p.lessonDone[lvl.id]){p.lessonDone[lvl.id]=true;p.xp+=10;p.dailyXp[todayKey()]=(p.dailyXp[todayKey()]||0)+10}
+    });
+    if(first){launchConfetti();audio.playCheer()}
+  }
+  renderMain();window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderLessonView(container){
+  const lvl=AppState.selectedLevel;
+  if(!lvl){navTo('kids_map');return}
+  const step=AppState.lessonStep||0,n=lvl.words.length,info=LESSON_INFO[lvl.id]||{};
+  const chips=lvl.words.map(w=>`<span class="stat-chip">${w.emoji} ${w.word}</span>`).join('');
+  let body;
+  if(step===0){
+    body=`<div style="text-align:center;"><div style="font-size:4rem;">${lvl.icon}</div>
+      <h2 class="font-display" style="font-size:1.8rem;margin:6px 0;">Ders ${lvl.id}: ${lvl.name}</h2>
+      <p style="font-size:1rem;color:#334155;margin-bottom:14px;">🎯 ${info.goal||''}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">${chips}</div></div>`;
+  }else if(step<=n){
+    const w=lvl.words[step-1];
+    body=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;align-items:start;">
+      <div style="text-align:center;"><div style="font-size:6rem;">${w.emoji}</div>
+        <h2 class="font-display" style="font-size:2rem;">${w.word}</h2>
+        <button class="btn btn-sm" onclick="audio.speak('${w.word}')">🔊 Dinle</button></div>
+      <div>
+        <h3 class="font-display" style="font-size:1.1rem;margin-bottom:6px;">Nasıl yapılır?</h3>
+        <p style="font-size:.95rem;line-height:1.6;margin-bottom:12px;">${w.desc}</p>
+        <div style="background:#f8fafc;border:2px solid #cbd5e1;border-radius:12px;padding:12px;font-size:.88rem;line-height:1.7;">
+          <div><b>🖐️ El biçimi:</b> ${w.handShape}</div>
+          <div><b>📍 Hareket:</b> ${w.movement}</div>
+          <div><b>🙂 Mimik:</b> İşaretle birlikte yüz ifadeni de kullan.</div>
+        </div>
+        <div id="lessonMedia" style="margin-top:14px;"></div>
+      </div></div>`;
+  }else{
+    body=`<div style="text-align:center;"><div style="font-size:4rem;">🎉</div>
+      <h2 class="font-display" style="font-size:1.8rem;margin:6px 0;">Ders tamamlandı! +10 XP</h2>
+      <p style="color:#475569;margin-bottom:12px;">Bu derste öğrendiklerin:</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:16px;">${chips}</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-yellow" onclick="navTo('quiz')">✍️ Quize Geç ➔</button>
+        <button class="btn" onclick="navTo('learn')">🃏 Kartlarla Tekrar</button>
+        <button class="btn" onclick="startLesson()">↺ Dersi Baştan Al</button>
+      </div></div>`;
+  }
+  container.innerHTML=`
+    <div style="max-width:760px;margin:0 auto;width:100%;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <button class="btn btn-sm" onclick="navTo('level_hub')">⬅ Seviye Merkezi</button>
+        <div style="font-weight:800;font-size:.85rem;color:var(--primary);">${step===0?'Giriş':step<=n?'İşaret '+step+' / '+n:'Özet'}</div>
+      </div>
+      <div style="height:12px;background:#e2e8f0;border:2px solid var(--ink);border-radius:999px;overflow:hidden;margin-bottom:16px;">
+        <div style="width:${Math.round(step/(n+1)*100)}%;height:100%;background:${lvl.themeColor};transition:width .3s;"></div>
+      </div>
+      <div class="sticker-card sticker-card-lg" style="border-color:${lvl.themeColor};">${body}</div>
+      ${step<=n?`<div style="display:flex;justify-content:space-between;margin-top:16px;">
+        <button class="btn" ${step===0?'disabled style="opacity:.4;"':''} onclick="lessonGo(-1)">⬅ Geri</button>
+        <button class="btn btn-primary" onclick="lessonGo(1)">${step===0?'Dersi Başlat':step===n?'Dersi Bitir':'İleri'} ➔</button>
+      </div>`:''}
+    </div>`;
+  if(step>=1&&step<=n)mountSignVideo('lessonMedia',lvl.words[step-1],{height:240});
+}
+
+/* =========================================================================
+   EVRENSEL & KALICI MEDYA (IndexedDB) + BAĞLANTI YEDEKLEME
+   ========================================================================= */
+let _mdb=null;
+function mediaDb(){
+  return new Promise((res,rej)=>{
+    if(_mdb)return res(_mdb);
+    if(!window.indexedDB)return rej(new Error('IndexedDB yok'));
+    const r=indexedDB.open('im_media',1);
+    r.onupgradeneeded=()=>r.result.createObjectStore('files',{keyPath:'id'});
+    r.onsuccess=()=>{_mdb=r.result;res(_mdb)};
+    r.onerror=()=>rej(r.error);
+  });
+}
+// EVRENSEL LİSTE: Hesap ayrımı olmadan tüm kullanıcılar ve çocuk modları aynı kalıcı medyaya erişir
+async function mediaList(wordId){
+  const db=await mediaDb();
+  return new Promise((res,rej)=>{
+    const out=[],q=db.transaction('files').objectStore('files').openCursor();
+    q.onsuccess=()=>{
+      const c=q.result;
+      if(!c)return res(out.sort((a,b)=>a.added-b.added));
+      if(!wordId||c.value.wordId===wordId)out.push(c.value);
+      c.continue();
+    };
+    q.onerror=()=>rej(q.error);
+  });
+}
+function mediaTag(m,h){
+  const u=createSafeBlobUrl(m.blob),bad=`onerror="this.outerHTML='<small>Önizlenemedi</small>'"`;
+  return m.type.startsWith('video/')
+    ?`<video src="${u}" controls playsinline ${bad} style="width:100%;max-height:${h}px;border-radius:12px;background:#000;"></video>`
+    :`<img src="${u}" alt="${escapeHtml(m.name)}" ${bad} style="width:100%;max-height:${h}px;object-fit:contain;border-radius:12px;background:#f1f5f9;">`;
+}
+async function uploadMaterial(wordId,input){
+  const files=[...input.files];input.value='';
+  try{
+    const db=await mediaDb();
+    for(const f of files){
+      if(!/^(image|video)\//.test(f.type)){alert(f.name+': yalnızca fotoğraf, GIF veya video yüklenebilir.');continue}
+      if(f.size>80*1024*1024){alert(f.name+': dosya 80 MB sınırını aşıyor.');continue}
+      await new Promise((res,rej)=>{
+        const t=db.transaction('files','readwrite');
+        t.objectStore('files').put({
+          id:'m'+Date.now()+Math.random().toString(36).slice(2,6),
+          acc:'universal',
+          wordId,
+          name:f.name,
+          type:f.type,
+          blob:f,
+          added:Date.now()
+        });
+        t.oncomplete=res;t.onerror=()=>rej(t.error);
+      });
+    }
+    audio.playSuccess();
+  }catch(e){alert('Dosya kaydedilemedi: '+(e.message||e))}
+  renderAdultTabContent();
+}
+async function deleteMaterial(id){
+  if(!confirm('Bu kalıcı materyal tüm kullanıcılardan silinsin mi?'))return;
+  try{const db=await mediaDb();await new Promise((res,rej)=>{const t=db.transaction('files','readwrite');t.objectStore('files').delete(id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}catch(e){}
+  audio.playTap();renderAdultTabContent();
+}
+function handleSaveVideoUrl(wordId){
+  const inp=document.getElementById('vurl_'+wordId);
+  if(!inp)return;
+  saveCustomVideoLink(wordId,inp.value);
+  audio.playSuccess();
+  renderAdultTabContent();
+}
+function exportMediaLinksJson(){
+  const links=getCustomVideoLinks();
+  const dataStr="data:text/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(links,null,2));
+  const a=document.createElement('a');
+  a.setAttribute('href',dataStr);
+  a.setAttribute('download','isaret_macerasi_video_baglantilari.json');
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+function importMediaLinksJson(input){
+  const f=input.files?.[0];input.value='';
+  if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const obj=JSON.parse(r.result);
+      if(obj&&typeof obj==='object'){
+        const merged={...getCustomVideoLinks(),...obj};
+        localStorage.setItem(GLOBAL_VIDEO_LINKS_KEY,JSON.stringify(merged));
+        localStorage.setItem('im_video_links',JSON.stringify(merged));
+        audio.playSuccess();
+        alert('Tüm video bağlantıları kalıcı olarak içe aktarıldı!');
+        renderAdultTabContent();
+      }
+    }catch(e){alert('Geçersiz yedek dosyası.')}
+  };
+  r.readAsText(f);
+}
+
+async function renderAdultMaterials(target){
+  const allCategories=[...LEVELS.map(l=>({id:l.id,name:l.name,icon:l.icon,words:l.words})),
+    {id:99,name:'Sözlük Ek Terimleri',icon:'📚',words:EXTRA_DICTIONARY_WORDS}
+  ];
+  const currentCat=allCategories.find(c=>c.id===(AppState.matLevel||1))||allCategories[0];
+  const info=LESSON_INFO[currentCat.id]||{goal:'Sözlükteki ek selamlaşma ve aile terimlerine video veya görsel ekleyin.',parent:'Yüklediğiniz dosyalar ve bağlantılar tüm hesaplarda kalıcı olarak görünür.'};
+  const savedLinks=getCustomVideoLinks();
+
+  target.innerHTML=`
+    <div class="sticker-card" style="margin-bottom:18px;background:#E3EFEF;border-color:#0F5E63;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div>
+          <h3 class="font-display" style="font-size:1.25rem;margin-bottom:4px;">🌐 Evrensel & Kalıcı Medya Havuzu</h3>
+          <p style="font-size:.88rem;line-height:1.5;color:#16222E;margin:0;">
+            Buradan yüklediğiniz tüm fotoğraf/GIF/MP4 dosyaları ve kaydettiğiniz YouTube bağlantıları sayfa yenilendiğinde veya farklı bir kullanıcı giriş yaptığında <b>silinmez; tüm profillerde evrensel olarak görünür.</b>
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" onclick="exportMediaLinksJson()">💾 Bağlantıları Yedekle</button>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            📂 Yedekten Yükle
+            <input type="file" accept=".json" hidden onchange="importMediaLinksJson(this)">
+          </label>
+          <a class="btn btn-sm btn-primary" href="${EGO_VIDEOS_URL}" target="_blank" rel="noopener noreferrer">EGO Videoları ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="adult-nav">${allCategories.map(l=>`<button class="adult-tab ${l.id===currentCat.id?'active':''}" onclick="AppState.matLevel=${l.id};renderAdultTabContent();">${l.icon} ${l.name}</button>`).join('')}</div>
+
+    <div class="sticker-card" style="margin-bottom:18px;border-left:4px solid #0F5E63;">
+      <div style="font-size:.78rem;font-weight:800;color:#0F5E63;">📘 DERS HEDEFİ</div>
+      <p style="font-size:.92rem;margin:4px 0 10px;">${info.goal||''}</p>
+      <div style="font-size:.78rem;font-weight:800;color:#0F5E63;">👩‍🏫 EBEVEYN İPUCU</div>
+      <p style="font-size:.92rem;margin-top:4px;">${info.parent||''}</p>
+    </div>
+
+    ${currentCat.words.map(w=>`
+      <div class="sticker-card" style="margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <div>
+            <span style="font-size:1.6rem;">${w.emoji}</span> <b class="font-display" style="font-size:1.15rem;">${w.word}</b>
+            <div style="font-size:.78rem;color:#64748b;">🖐️ ${w.handShape} • 📍 ${w.movement}</div>
+          </div>
+          <label class="btn btn-sm btn-primary" style="cursor:pointer;">
+            📤 Görsel / Video Seç (.png / .jpg / .gif / .mp4)
+            <input type="file" accept="video/*,image/*" multiple hidden onchange="uploadMaterial('${w.id}', this)">
+          </label>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+          <input type="url" id="vurl_${w.id}" class="form-control" style="flex:1;min-width:220px;font-size:.82rem;padding:7px 10px;"
+            placeholder="Veya YouTube / MP4 / Görsel bağlantısı yapıştırın..."
+            value="${escapeHtml(savedLinks[w.id]||w.videoUrl||'')}">
+          <button type="button" class="btn btn-sm" onclick="handleSaveVideoUrl('${w.id}')">💾 Bağlantıyı Kaydet</button>
+        </div>
+
+        <div id="mat_${w.id}" style="font-size:.82rem;color:#94a3b8;">Yükleniyor…</div>
+      </div>`).join('')}`;
+
+  let all=[];
+  try{all=await mediaList()}
+  catch(e){target.insertAdjacentHTML('afterbegin','<div class="error-box">Bu tarayıcıda medya depolama kullanılamıyor.</div>')}
+
+  currentCat.words.forEach(w=>{
+    const box=document.getElementById('mat_'+w.id);if(!box)return;
+    const items=all.filter(m=>m.wordId===w.id);
+    const linkVal=savedLinks[w.id]||w.videoUrl;
+    let html='';
+    if(linkVal){
+      html+=`<div style="color:#0F5E63;font-weight:600;margin-bottom:8px;">✅ Kayıtlı kalıcı bağlantı aktif: <span style="font-weight:400;word-break:break-all;">${escapeHtml(linkVal)}</span></div>`;
+    }
+    if(items.length){
+      html+=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;">${items.map(m=>`
+        <div>${mediaTag(m,160)}
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px;font-size:.72rem;color:#475569;">
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escapeHtml(m.name)}">${escapeHtml(m.name)}</span>
+            <button class="btn btn-sm btn-red" onclick="deleteMaterial('${m.id}')">🗑️</button>
+          </div>
+        </div>`).join('')}</div>`;
+    }
+    box.innerHTML=html||'Henüz kalıcı görsel veya video eklenmedi. Yukarıdan dosya seçebilir veya bağlantı yapıştırabilirsiniz.';
+  });
+}
+
+/* =========================================================================
+   MODALLAR
+   ========================================================================= */
+function openParentAuthModal(){
+  audio.playTap();
+  const m=document.getElementById('modalContainer');
+  m.style.display='flex';m.className='modal-overlay';
+  m.innerHTML=`
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 class="font-display" style="font-size:1.4rem;">🔒 Ebeveyn Doğrulaması</h3>
+        <button class="btn btn-sm" onclick="closeModal()">✕</button>
+      </div>
+      <p style="font-size:.85rem;color:#475569;margin-bottom:14px;">Ebeveyn paneline geçmek için şifrenizi girin.</p>
+      <form onsubmit="handleModalParentAuth(event)">
+        <div class="form-group"><label>Şifre:</label><input type="password" id="modalParentPass" class="form-control" placeholder="••••" required autofocus></div>
+        <div id="modalAuthErr" style="display:none;" class="error-box"></div>
+        <div style="display:flex;gap:8px;margin-top:16px;">
+          <button type="submit" class="btn btn-primary" style="flex:1;">Doğrula ve Giriş Yap</button>
+          <button type="button" class="btn" onclick="closeModal()">İptal</button>
+        </div>
+      </form>
+    </div>`;
+}
+async function handleModalParentAuth(e){
+  e.preventDefault();
+  const pass=document.getElementById('modalParentPass').value;
+  const err=document.getElementById('modalAuthErr');
+  if(AppState.account&&await checkPw(AppState.account.password,pass)){
+    audio.playSuccess();closeModal();
+    AppState.isAuthenticated=true;AppState.isGuestKid=false;
+    saveAccount();navTo('adult_dashboard');
+  }else{
+    audio.playError();err.style.display='block';err.innerText='Şifre hatalı!';
+  }
+}
+function openAddChildModal(){
+  audio.playTap();
+  const m=document.getElementById('modalContainer');
+  m.style.display='flex';m.className='modal-overlay';
+  m.innerHTML=`
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 class="font-display" style="font-size:1.4rem;">👶 Yeni Çocuk Profili</h3>
+        <button class="btn btn-sm" onclick="closeModal()">✕</button>
+      </div>
+      <form onsubmit="handleAddChildSubmit(event)">
+        <div class="form-group"><label>Çocuğun Adı:</label><input type="text" id="newChildNameInput" class="form-control" placeholder="Örn: Ela" required autofocus></div>
+        <div class="form-group"><label>Yaşı:</label><input type="number" id="newChildAgeInput" class="form-control" value="6" min="3" max="15" required></div>
+        <div class="form-group"><label>Avatar:</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;" id="avatarPicker">
+            ${['🦁','🐰','🐼','🦊','🚀','🐱','🐶','⭐'].map((av,idx)=>`
+              <button type="button" class="btn btn-sm" style="font-size:1.4rem;padding:6px;${idx===0?'background:#eff6ff;border-color:var(--primary);':''}" onclick="selectAvatar(this,'${av}')">${av}</button>
+            `).join('')}
+          </div>
+          <input type="hidden" id="selectedAvatarVal" value="🦁">
+        </div>
+        <div style="display:flex;gap:8px;margin-top:20px;">
+          <button type="submit" class="btn btn-green" style="flex:1;">Kaydet ve Ekle</button>
+          <button type="button" class="btn" onclick="closeModal()">İptal</button>
+        </div>
+      </form>
+    </div>`;
+}
+function selectAvatar(btn,av){
+  audio.playTap();
+  document.querySelectorAll('#avatarPicker button').forEach(b=>{b.style.background='#fff';b.style.borderColor='var(--ink)'});
+  btn.style.background='#eff6ff';btn.style.borderColor='var(--primary)';
+  document.getElementById('selectedAvatarVal').value=av;
+}
+function handleAddChildSubmit(e){
+  e.preventDefault();
+  const name=document.getElementById('newChildNameInput').value.trim();
+  const age=parseInt(document.getElementById('newChildAgeInput').value)||6;
+  const avatar=document.getElementById('selectedAvatarVal').value||'🦁';
+  const newChild={
+    id:`child_${Date.now()}`,name,age,avatar,
+    progress:{xp:0,stars:{},streak:1,lastDate:todayKey(),memCompletedCount:0,perfectQuizCount:0,mode:'kids',unlockedBadges:[],dailyXp:{}}
+  };
+  AppState.account.children.push(newChild);
+  AppState.account.activeChildId=newChild.id;
+  AppState.activeChild=newChild;
+  saveAccount();closeModal();audio.playSuccess();
+  renderAdultTabContent();
+}
+function openDeleteChildModal(childId){
+  audio.playTap();
+  const t=AppState.account.children.find(c=>c.id===childId);if(!t)return;
+  if(AppState.account.children.length<=1){alert('En az bir çocuk profili bulunmalıdır.');return}
+  const m=document.getElementById('modalContainer');
+  m.style.display='flex';m.className='modal-overlay';
+  m.innerHTML=`
+    <div class="modal-box text-center">
+      <div style="font-size:3rem;margin-bottom:8px;">⚠️</div>
+      <h3 class="font-display" style="font-size:1.4rem;margin-bottom:8px;">Çocuk Profilini Sil</h3>
+      <p style="font-size:.9rem;color:#475569;margin-bottom:20px;"><b>${escapeHtml(t.name)}</b> adlı çocuğun tüm kayıtları kalıcı olarak silinecek. Emin misiniz?</p>
+      <div style="display:flex;gap:10px;justify-content:center;">
+        <button class="btn btn-red" onclick="confirmDeleteChild('${childId}')">Evet, Sil</button>
+        <button class="btn" onclick="closeModal()">İptal</button>
+      </div>
+    </div>`;
+}
+function confirmDeleteChild(childId){
+  audio.playTap();
+  AppState.account.children=AppState.account.children.filter(c=>c.id!==childId);
+  if(AppState.account.activeChildId===childId){
+    AppState.account.activeChildId=AppState.account.children[0]?.id;
+    AppState.activeChild=AppState.account.children[0];
+  }
+  saveAccount();closeModal();renderAdultTabContent();
+}
+function closeModal(){
+  const m=document.getElementById('modalContainer');
+  m.style.display='none';m.innerHTML='';
+}
+
+/* =========================================================================
+   HAKKINDA
+   ========================================================================= */
+function renderAboutView(container){
+  const ret=AppState.isAuthenticated&&!AppState.isGuestKid?'adult_dashboard':'kids_map';
+  container.innerHTML=`
+    <div style="max-width:900px;margin:0 auto;width:100%;">
+      <div style="margin-bottom:20px;"><button class="btn btn-sm" onclick="navTo('${ret}')">⬅ ${ret==='adult_dashboard'?'Ebeveyn Portalı':'Harita'}'na Dön</button></div>
+      <div class="sticker-card sticker-card-lg" style="margin-bottom:24px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span style="font-size:2rem;">👋</span>
+          <span style="background:var(--primary);color:#fff;padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:800;">SÜRÜM 0.6</span>
+        </div>
+        <h1 class="font-display" style="font-size:2.2rem;margin-bottom:8px;">İşaret Macerası Rehberi</h1>
+        <p style="font-size:1rem;color:#334155;line-height:1.6;">İşaret Macerası, çocukların ve yetişkinlerin Türk İşaret Dili'ni (TİD) oyun oynar gibi öğrenmesi için geliştirilmiş interaktif bir web platformudur.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;padding-top:18px;border-top:2px dashed #cbd5e1;" class="adult-layout">
+          <div style="background:#e0e7ff;border:2px solid var(--ink);border-radius:16px;padding:16px;">
+            <h3 class="font-display" style="font-size:1.15rem;">🧒 Çocuk Modu</h3>
+            <p style="font-size:.85rem;line-height:1.5;">Oyunlaştırılmış harita, kapsamlı TİD Sözlük, 3D kartlar ve sesli Türkçe telaffuz desteği.</p>
+          </div>
+          <div style="background:#fef3c7;border:2px solid var(--ink);border-radius:16px;padding:16px;">
+            <h3 class="font-display" style="font-size:1.15rem;color:#78350f;">👩‍🏫 Yetişkin Modu</h3>
+            <p style="font-size:.85rem;color:#78350f;line-height:1.5;">Çocuk profilleri, istatistik takibi, kalıcı görsel/video yükleme ve YouTube / EGO entegrasyonu.</p>
+          </div>
+        </div>
+      </div>
+      <div class="sticker-card" style="background:#fffbeb;border-color:#d97706;margin-bottom:24px;">
+        <div style="display:flex;gap:12px;">
+          <span style="font-size:1.8rem;">🎥</span>
+          <div>
+            <h3 class="font-display" style="font-size:1.25rem;color:#92400e;margin-bottom:6px;">Resmî Video Referansı</h3>
+            <p style="font-size:.9rem;color:#78350f;line-height:1.6;margin-bottom:10px;">
+              Uygulamadaki tüm temel iletişim ve selamlaşma işaretleri EGO Genel Müdürlüğü İşaret Dili portalı ile uyumlu olarak yapılandırılmıştır.
+            </p>
+            <a class="btn btn-sm btn-primary" href="${EGO_VIDEOS_URL}" target="_blank" rel="noopener noreferrer">EGO Temel İletişim Videolarını Aç ↗</a>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;font-size:.85rem;color:#64748b;padding:12px;">İşaret Macerası © 2026 · TİD Farkındalığı İçin Sevgiyle Tasarlandı ❤️</div>
+    </div>`;
+}
+
+/* =========================================================================
+   BAŞLAT
+   ========================================================================= */
+window.addEventListener('DOMContentLoaded',()=>{
+  loadState();
+  AppState.currentView='auth';
+  AppState.isAuthenticated=false;
+  AppState.isGuestKid=false;
+  renderHeader();
+  renderMain();
+});
+</script>
+</body>
+</html>
